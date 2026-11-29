@@ -132,6 +132,177 @@
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px);
       background: #1f241d; color: #fff; padding: 10px 16px; border-radius: 999px;
       font-size: 13px; font-weight: 600; z-index: 60; transition: transform 0.25s ease;
-      white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow:
-    </html>
-      </body>
+      white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1 id="greeting" class="brand-title">Çiftliğim</h1>
+          <div class="brand-sub">Ali Babanın Çiftliği • Telegram Mini App</div>
+        </div>
+        <div class="balances">
+          <button class="pill pill-gold" onclick="switchTab('barn')"><span>🪙</span><span id="gold-val">0</span></button>
+          <button class="pill pill-gem" onclick="openGemModal()"><span>💎</span><span id="gem-val">0</span><span>+</span></button>
+        </div>
+      </div>
+      <div class="xp-wrap">
+        <div class="xp-meta">
+          <span id="level-badge" class="lvl-badge">Seviye 1</span>
+          <span id="xp-text">0 / 25 XP</span>
+        </div>
+        <div class="progress-track">
+          <div id="xp-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+    <main id="view-farm"></main>
+    <main id="view-barn" style="display:none;"></main>
+    <main id="view-shop" style="display:none;"></main>
+    <main id="view-quests" style="display:none;"></main>
+  </div>
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button id="nav-farm" class="nav-btn active" onclick="switchTab('farm')"><span>🌱</span><span>Çiftlik</span></button>
+      <button id="nav-barn" class="nav-btn" onclick="switchTab('barn')"><span>🏚️</span><span>Ambar</span></button>
+      <button id="nav-shop" class="nav-btn" onclick="switchTab('shop')"><span>🛒</span><span>Dükkan</span></button>
+      <button id="nav-quests" class="nav-btn" onclick="switchTab('quests')"><span>🎁</span><span>Görevler</span><span id="quest-badge" class="nav-badge" style="display:none;">0</span></button>
+    </div>
+  </nav>
+  <script>
+    const BOT_MINIAPP_URL = "https://t.me/ali_babanin_ciftligi_bot/ciftlik";
+    const STORAGE_KEY = "ali_babanin_ciftligi_v2_state";
+    const CROPS = {
+      wheat: { id: "wheat", name: "Buğday", emoji: "🌾", growSec: 12, buyGold: 5, buyGems: 0, sellGold: 12, xp: 6, tier: "Standart" },
+      corn: { id: "corn", name: "Mısır", emoji: "🌽", growSec: 25, buyGold: 14, buyGems: 0, sellGold: 30, xp: 14, tier: "Standart" },
+      tomato: { id: "tomato", name: "Domates", emoji: "🍅", growSec: 45, buyGold: 28, buyGems: 0, sellGold: 58, xp: 25, tier: "Standart" },
+      gold_berry: { id: "gold_berry", name: "Altın Çilek", emoji: "🍓", growSec: 15, buyGold: 0, buyGems: 2, sellGold: 95, xp: 40, tier: "Özel Tohum" },
+      dragon_fruit: { id: "dragon_fruit", name: "Ejder Meyvesi", emoji: "🐉", growSec: 30, buyGold: 0, buyGems: 4, sellGold: 220, xp: 85, tier: "Özel Tohum" }
+    };
+    const GEM_PACKAGES = [
+      { id: "gems_10", gems: 10, stars: 15, label: "Başlangıç Kesesi" },
+      { id: "gems_50", gems: 50, stars: 60, label: "Çiftçi Paketi" },
+      { id: "gems_150", gems: 150, stars: 150, label: "Çiftlik Sahibi" }
+    ];
+    const SLOT_COSTS = {
+      4: { gold: 75, gems: 4, label: "5. Tarla" },
+      5: { gold: 180, gems: 8, label: "6. Tarla" }
+    };
+    const defaultState = () => ({
+      gold: 25, gems: 5, xp: 0, level: 1, selectedCrop: "wheat", unlockedSlots: 4,
+      plots: Array.from({ length: 6 }, () => null),
+      barn: { wheat: 0, corn: 0, tomato: 0, gold_berry: 0, dragon_fruit: 0 },
+      stats: { harvests: 0, goldEarned: 0, invites: 0 },
+      lastDailyClaim: 0, claimedQuests: []
+    });
+    let state = loadState();
+    let activeTab = "farm";
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const p = JSON.parse(raw);
+        const b = defaultState();
+        return { ...b, ...p, plots: Array.isArray(p.plots) && p.plots.length === 6 ? p.plots : b.plots, barn: { ...b.barn, ...(p.barn || {}) }, stats: { ...b.stats, ...(p.stats || {}) }, claimedQuests: Array.isArray(p.claimedQuests) ? p.claimedQuests : [] };
+      } catch { return defaultState(); }
+    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+    function xpNeededForLevel(lvl) { return 25 + (lvl - 1) * 15; }
+    function addXp(amount) {
+      state.xp += amount;
+      while (state.xp >= xpNeededForLevel(state.level)) {
+        state.xp -= xpNeededForLevel(state.level);
+        state.level += 1;
+        state.gems += 1;
+        showToast("Seviye " + state.level + "! +1 💎 bonus");
+      }
+    }
+    function canClaimDaily() { return Date.now() - state.lastDailyClaim >= 86400000; }
+    function getQuests() {
+      return [
+        { id: "harvest_5", title: "5 Hasat Yap", desc: "Tarladan 5 ürün topla", current: Math.min(state.stats.harvests, 5), target: 5, rewardGold: 40, rewardGems: 1 },
+        { id: "earn_120_gold", title: "120 Altın Kazan", desc: "Satışlardan toplam 120 altın kazan", current: Math.min(state.stats.goldEarned, 120), target: 120, rewardGold: 60, rewardGems: 2 },
+        { id: "invite_1", title: "Arkadaşını Davet Et", desc: "Davet bağlantısını paylaş", current: Math.min(state.stats.invites, 1), target: 1, rewardGold: 50, rewardGems: 5 }
+      ];
+    }
+    function getClaimableQuestCount() {
+      return (canClaimDaily() ? 1 : 0) + getQuests().filter((q) => q.current >= q.target && !state.claimedQuests.includes(q.id)).length;
+    }
+    function initTelegram() {
+      const tg = window.Telegram?.WebApp;
+      if (tg) {
+        try {
+          tg.ready(); tg.expand();
+          const firstName = tg.initDataUnsafe?.user?.first_name;
+          if (firstName) document.getElementById("greeting").textContent = "Hoş geldin, " + firstName;
+        } catch {}
+      }
+    }
+    function switchTab(tab) {
+      activeTab = tab;
+      ["farm", "barn", "shop", "quests"].forEach((t) => {
+        document.getElementById("view-" + t).style.display = t === tab ? "block" : "none";
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      renderAll();
+    }
+    function openModal(html) { document.getElementById("modal-card").innerHTML = html; document.getElementById("modal-backdrop").classList.add("open"); }
+    function closeModal() { document.getElementById("modal-backdrop").classList.remove("open"); }
+    function closeModalOnBackdrop(e) { if (e.target.id === "modal-backdrop") closeModal(); }
+    function plantCrop(plotIndex, cropId) {
+      const crop = CROPS[cropId];
+      if (!crop) return;
+      if (crop.buyGems > 0) {
+        if (state.gems < crop.buyGems) { showToast("Yeterli Elmas yok!"); openGemModal(); return; }
+        state.gems -= crop.buyGems;
+      } else {
+        if (state.gold < crop.buyGold) { showToast("Yeterli Altın yok!"); return; }
+        state.gold -= crop.buyGold;
+      }
+      const now = Date.now();
+      state.plots[plotIndex] = { cropId: crop.id, plantedAt: now, readyAt: now + crop.growSec * 1000 };
+      state.selectedCrop = crop.id;
+      showToast(crop.emoji + " " + crop.name + " ekildi");
+      saveState(); renderAll();
+    }
+    function handlePlotClick(index) {
+      if (index >= state.unlockedSlots) { openUnlockSlotModal(index); return; }
+      const plot = state.plots[index];
+      if (!plot) {
+        const crop = CROPS[state.selectedCrop] || CROPS.wheat;
+        const canAfford = crop.buyGems > 0 ? state.gems >= crop.buyGems : state.gold >= crop.buyGold;
+        if (canAfford) plantCrop(index, crop.id);
+        else openCropPickerModal(index);
+        return;
+      }
+      const crop = CROPS[plot.cropId];
+      if (Date.now() >= plot.readyAt) {
+        state.barn[crop.id] = (state.barn[crop.id] || 0) + 1;
+        state.plots[index] = null;
+        state.stats.harvests += 1;
+        addXp(crop.xp);
+        showToast("+1 " + crop.emoji + " " + crop.name + " ambara eklendi");
+        saveState(); renderAll();
+      } else {
+        openSpeedUpModal(index);
+      }
+    }
+    function openCropPickerModal(plotIndex) {
+      const items = Object.values(CROPS).map((c) => {
+        const costText = c.buyGems > 0 ? c.buyGems + " 💎" : c.
+    
