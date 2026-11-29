@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Babanın Çiftliği — 5x Hız, Zengin Çiftlik Hayvanları, Seviye Sistemi, Pazar & 365 Gün 2x Kasa</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --surface-alt: #fbf9f4;
+      --ink: #172019;
+      --muted: #616b62;
+      --line: #e5decb;
+      --green: #1f7a4c;
+      --green-2: #155c38;
+      --green-soft: #eaf7f0;
+      --blue: #1e6fb8;
+      --blue-soft: #edf5fc;
+      --gold: #c98314;
+      --gold-soft: #fff6e0;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 8px 24px rgba(23, 32, 25, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px 12px 24px 12px;
+      max-width: 680px;
+      margin-inline: auto;
+      background:
+        radial-gradient(circle at top right, rgba(31, 122, 76, 0.08), transparent 42%),
+        radial-gradient(circle at top left, rgba(201, 131, 20, 0.09), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #ffffff 0%, #fcfaf5 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .badge-5x, .badge-vip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-5x {
+      background: var(--gold-soft);
+      color: #7a4b00;
+      border: 1px solid #f0c975;
+    }
+
+    .badge-vip {
+      background: var(--green-soft);
+      color: var(--green-2);
+      border: 1px solid #bce4cd;
+    }
+
+    .stats {
+      background: linear-gradient(135deg, #1b6b43 0%, #155535 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 12.5px;
+      line-height: 1.6;
+      min-width: 210px;
+      box-shadow: 0 6px 16px rgba(21, 85, 53, 0.2);
+    }
+
+    .tabs {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 5px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(23, 32, 25, 0.07);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 4px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--green);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(31, 122, 76, 0.25);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.18s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      letter-spacing: -0.2px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .plot, .animal-card {
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      padding: 13px 12px;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .plot:hover, .animal-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(23, 32, 25, 0.05);
+    }
+
+    .plot.planted, .animal-card.ready {
+      background: linear-gradient(180deg, #f4fcf7 0%, #ffffff 100%);
+      border-color: #b7e2c8;
+    }
+
+    .plot-icon, .animal-icon {
+      font-size: 26px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .plot-name, .animal-name {
+      font-weight: 800;
+      margin-bottom: 3px;
+      font-size: 14px;
+    }
+
+    .plot-status, .animal-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .animal-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    button {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    button:hover:not(:disabled) { filter: brightness(0.97); }
+    button:active:not(:disabled) { transform: scale(0.98); }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-green.harvest {
+      background: linear-gradient(135deg, #d48c17 0%, #b8740b 100%);
+      color: #ffffff;
+    }
+
+    .btn-upgrade {
+      background: #2b6f94;
+      color: #ffffff;
+      width: 100%;
+      font-size: 11px;
+      padding: 8px 10px;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d48c17 0%, #b8740b 100%);
+      color: #ffffff;
+      margin-top: 10px;
+      width: 100%;
+      padding: 11px 14px;
+    }
+
+    .btn-soft {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .shop-row, .pazar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 4px;
+      border-bottom: 1px solid #efe9da;
+      gap: 12px;
+    }
+
+    .shop-row:last-child, .pazar-row:last-child { border-bottom: none; }
+
+    .vault-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .gate-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      line-height: 1.45;
+      background: var(--gold-soft);
+      border: 1px solid #edd08c;
+      color: #6b4506;
+    }
+
+    .gate-box.unlocked {
+      background: var(--green-soft);
+      border-color: #b7e2c8;
+      color: var(--green-2);
+    }
+
+    .gate-box.capped {
+      background: #f4f6f8;
+      border-color: #d6dde3;
+      color: #465058;
+    }
+
+    .ref-box {
+      background: var(--blue-soft);
+      border: 1px solid #cbe0f5;
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .ref-link {
+      font-size: 11.5px;
+      background: #ffffff;
+      border: 1px dashed #9bc2e8;
+      border-radius: 9px;
+      padding: 9px 10px;
+      margin: 8px 0;
+      word-break: break-all;
+      color: #144975;
+      font-weight: 600;
+    }
+
+    .tier-item, .quest-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .tier-item:last-child, .quest-item:last-child { margin-bottom: 0; }
+
+    .tier-item.done, .quest-item.done {
+      background: var(--green-soft);
+      border-color: #b7e2c8;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 9px;
+      line-height: 1.45;
+    }
+
+    .log {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1f2a21;
+      background: var(--green-soft);
+      border: 1px solid #c3e6d1;
+      padding: 11px 13px;
+      border-radius: 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      word-break: break-word;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-controls input {
+      width: 115px;
+      padding: 9px 11px;
+      border: 1px solid #cfc6b2;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .sim-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #ece6d8;
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .profit-pos {
+      color: var(--green-2);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title">🌾 Ali Babanın Çiftliği</div>
+      <div class="sub" id="user-info">Bağlanıyor...</div>
+      <div class="pill-row">
+        <span class="badge-5x">⚡ 5x Hasat Çarpanı</span>
+        <span class="badge-vip" id="level-badge">Seviye 1 • Acemi Çiftçi</span>
+      </div>
+    </div>
+    <div class="stats" id="balance-box">
+      Jeton: 100 | 5x Puan: 0<br />
+      Ambar: 0 Ürün | Çekilen: $0.00 / $1.000,00
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="sekmeAc('ciftlik', this)">Çiftlik</button>
+    <button class="tab-btn" onclick="sekmeAc('pazar', this)">Pazar</button>
+    <button class="tab-btn" onclick="sekmeAc('referans', this)">Referans</button>
+    <button class="tab-btn" onclick="sekmeAc('kasa', this)">2x Kasa</button>
+    <button class="tab-btn" onclick="sekmeAc('tablo', this)">100 ⭐</button>
+  </div>
+
+  <!-- SEKME 1: ÇİFTLİK, HAYVANLAR, REKLAM & PAYLAŞIM, GÖREVLER & YILDIZ MARKET -->
+  <div class="tab-panel active" id="panel-ciftlik">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Tarlalar (5x Çarpanlı Hasat)</div>
+        <span class="chip" id="streak-chip">Günlük Seri: 0 Gün</span>
+      </div>
+      <div class="grid" id="plots-grid"></div>
+      <div class="action-bar">
+        <button class="btn-soft" onclick="tumunuEkHasat()">⚡ Tüm Tarlaları İşle</button>
+        <button class="btn-soft" onclick="ekiliTarlalariHasatEt()">🌾 Ekili Tarlaları Toplu Hasat Et</button>
+      </div>
+      <div class="action-bar">
+        <button class="btn-soft" onclick="gunlukBonusAl()">🎁 Günlük Bonus (+50 Jeton)</button>
+        <button class="btn-soft" id="auto-prod-btn" onclick="otomatikUretimDegistir()">🤖 Oto Üretim: Kapalı</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Çiftlik Hayvanları, Seviyeler & Üretim</div>
+        <span class="chip" id="barn-chip">Ambar: 0 Ürün</span>
+      </div>
+      <div class="grid" id="animals-grid"></div>
+      <div class="action-bar">
+        <button class="btn-soft" onclick="tumHayvanlariUret()">🐾 Aktif Hayvanları Üret</button>
+        <button class="btn-soft" onclick="sekmeAc('pazar', document.querySelectorAll('.tab-btn')[1])">🧺 Pazara Git</button>
+      </div>
+      <div class="note">
+        * Aktif hayvanların seviyelerini (Lv.1–Lv.5) yükselterek her üretimde daha fazla ürün çıkarabilir ve biriken jetonları değerli sürü yatırımlarına çevirebilirsin.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Reklam Ver & Jeton Kazan</div>
+        <span class="chip" id="ad-campaign-chip">Aktif İlan: 0</span>
+      </div>
+      <div class="vault-box" id="ad-campaign-box">
+        Çiftliğinin veya davet linkinin reklamını vererek hem dışarıdan kullanıcı çekebilir hem de her reklam yayınıyla <b>+75 Jeton</b> ve <b>+375 5x Puan</b> kazanabilirsin.
+      </div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+        <input id="ad-title-input" type="text" placeholder="Reklam Başlığı (ör. 5x Hasat Çiftliği)" style="padding:8px 10px;border:1px solid #c9c2b2;border-radius:8px;font-size:12.5px;background:#fff;" />
+        <input id="ad-url-input" type="text" placeholder="Hedef Bağlantı (boş bırakılırsa davet linkin kullanılır)" style="padding:8px 10px;border:1px solid #c9c2b2;border-radius:8px;font-size:12.5px;background:#fff;" />
+      </div>
+      <div class="action-bar">
+        <button class="btn-blue" onclick="reklamVerVeJetonKazan()">📢 Reklam Ver (+75 Jeton • 40 Jeton)</button>
+        <button class="btn-green" onclick="reklamiWhatsAppPaylas()">💬 Reklamı WP'de Paylaş (+50 Jeton)</button>
+      </div>
+      <div id="ad-campaigns-list" style="margin-top:10px;"></div>
+      <div class="note">
+        * Reklam yayınlama bedeli 40 Jeton; anında +75 Jeton ödül, +375 5x Puan ve +25 XP sağlar. Reklam kartlarındaki WhatsApp butonuyla paylaşım başına +50 Jeton kazanabilirsin.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Paylaş & Jeton Kazan (WhatsApp)</div>
+        <span class="chip" id="wp-share-chip">Bugün: 0 / 5</span>
+      </div>
+      <div class="vault-box" id="wp-share-box">
+        WhatsApp paylaşımı başına <b>+50 Jeton</b> ve <b>+250 5x Puan</b> kazanabilirsin (günlük azami <b>5 paylaşım</b>).
+      </div>
+      <button class="btn-green" style="margin-top:10px;" id="wp-share-btn" onclick="whatsappPaylasJetonKazan()">
+        💬 WhatsApp'ta Paylaş (+50 Jeton)
+      </button>
+      <div class="note">
+        * Paylaşım ekranı açıldıktan sonra jeton bakiyene işlenir; kötüye kullanımı önlemek için günlük 5 paylaşım sınırı uygulanır.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Günlük Çiftlik Görevleri</div>
+        <span class="chip" id="quest-chip">Hasat: 0/3</span>
+      </div>
+      <div id="quests-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Çiftlik Seviyesi & Hedef Özeti</div>
+        <span class="chip" id="fleet-chip">Sürü Gücü: Lv.1</span>
+      </div>
+      <div class="vault-box" id="fleet-summary">
+        Çiftlik verileri hesaplanıyor...
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Telegram Yıldız (XTR) Market</div>
+      <div class="shop-row">
+        <div>
+          <div style="font-weight:700;">Çiftlik Destek Paketi (5x Hız)</div>
+          <div class="sub">+250 Jeton + 1 Yıl Sonra 20 ⭐ (2x) Kilitli Hak</div>
+        </div>
+        <button class="btn-blue" onclick="yildizOdeme('starter_10', 10, 'Çiftlik Destek Paketi', '+250 Jeton & 1 Yıl 2x Kasa Hakkı', 250)">
+          10 ⭐
+        </button>
+      </div>
+      <div class="shop-row">
+        <div>
+          <div style="font-weight:700;">Büyük Hasat Paketi (5x Hız)</div>
+          <div class="sub">+700 Jeton + 1 Yıl Sonra 50 ⭐ (2x) Kilitli Hak</div>
+        </div>
+        <button class="btn-blue" onclick="yildizOdeme('harvest_25', 25, 'Büyük Hasat Paketi', '+700 Jeton & 1 Yıl 2x Kasa Hakkı', 700)">
+          25 ⭐
+        </button>
+      </div>
+      <div class="shop-row">
+        <div>
+          <div style="font-weight:700;">Çiftlik Kralı Paketi (100 ⭐)</div>
+          <div class="sub">+3.000 Jeton + 1 Yıl Sonra 200 ⭐ (2x) Kilitli Hak</div>
+        </div>
+        <button class="btn-blue" onclick="yildizOdeme('royal_100', 100, 'Çiftlik Kralı Paketi', '+3.000 Jeton & 1 Yıl 2x Kasa Hakkı', 3000)">
+          100 ⭐
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEKME 2: KÖY PAZARI (AMBAR SATIŞ & TAKAS) -->
+  <div class="tab-panel" id="panel-pazar">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Ambar Kapasitesi (10 Seviye)</div>
+        <span class="chip" id="barn-level-chip">Ambar Lv.1 / 10</span>
+      </div>
+      <div class="vault-box" id="barn-capacity-box">
+        Ambar kapasitesi yükleniyor...
+      </div>
+      <button class="btn-gold" id="barn-upgrade-btn" onclick="ambarYukselt()">📦 Ambar Seviyesini Yükselt</button>
+      <div class="note">
+        * Kademeli kapasite: Lv.1 (100.000) → Lv.2 (200.000) → Lv.3 (400.000) → Lv.4 (800.000) ... Lv.10 (51.200.000) ürün.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Köy Pazarı & Ambar Takası</div>
+        <span class="chip" id="market-total-chip">Toplam Satış: 0</span>
+      </div>
+      <div class="ref-box" id="daily-product-banner" style="margin-bottom:10px;">
+        Günün Ürünü yükleniyor...
+      </div>
+      <div id="pazar-rows"></div>
+      <div class="pazar-row">
+        <div>
+          <div style="font-weight:700;">⚡ 5x Puan Dönüştürücü (1.000 Puan → +60 Jeton)</div>
+          <div class="sub">Biriken 5x puanı yeni hayvan ve seviye yatırımı için jetona çevir</div>
+        </div>
+        <button class="btn-blue" onclick="puanJetonaCevir()">Dönüştür</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEKME 3: REFERANS & KADEMELİ ÖDÜLLER -->
+  <div class="tab-panel" id="panel-referans">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Arkadaş Davet & Referans Merkezi</div>
+        <span class="chip" id="ref-count-chip">Davet: 0 Kişi</span>
+      </div>
+      <div class="ref-box">
+        <div style="font-weight:700;font-size:13px;">Kişisel Davet Bağlantın</div>
+        <div class="ref-link" id="ref-link-box">Bağlantı hazırlanıyor...</div>
+        <div class="action-bar">
+          <button class="btn-blue" onclick="davetLinkKopyala()">📋 Linki Kopyala</button>
+          <button class="btn-green" onclick="davetPaylas()">🚀 Telegram'da Paylaş</button>
+        </div>
+      </div>
+      <div class="action-bar" style="margin-bottom:10px;">
+        <button class="btn-soft" onclick="testReferansEkle()">+1 Davet Simüle Et (Test)</button>
+        <button class="btn-soft" onclick="refOdulleriTopla()">🏆 Hak Edilen Referans Ödülünü Al</button>
+      </div>
+      <div id="ref-tiers-list"></div>
+      <div class="note">
+        * Referans ödülleri oyun içi jeton ve 5x hız puanı olarak verilir; ana Yıldız kasası 365 gün vade kuralıyla korunur.
+      </div>
+    </div>
+  </div>
+
+  <!-- SEKME 4: 1 YIL VADELİ 2X KASA -->
+  <div class="tab-panel" id="panel-kasa">
+    <div class="card">
+      <div class="card-title">1 Yıl Vadeli 2x Ödül Kasası</div>
+      <div class="vault-box" id="vault-summary">
+        Henüz kilitli 1 yıllık ödül bulunmuyor.
+      </div>
+      <div class="gate-box" id="withdraw-gate-box">
+        🔒 <b>Para Çekme Şartı:</b> En az <b>$1.00</b> yatırım gerekir; kullanıcı başına azami toplam çekim limiti <b>$1,000.00</b> ile sınırlandırılmıştır.
+      </div>
+      <button class="btn-gold" onclick="vadeOdulTalepEt()">Vadesi Gelen 2x Ödülü / Çekimi Kontrol Et</button>
+      <div class="note">
+        * 2x ödül paketleri 365 gün vade sonunda açılır.
+      </div>
+    </div>
+  </div>
+
+  <!-- SEKME 5: 100 ⭐ VADE & KÂR TABLOSU -->
+  <div class="tab-panel" id="panel-tablo">
+    <div class="card">
+      <div class="card-title">100 ⭐ Vade & Kâr Tablosu (1 Gün / 1 Hafta / 1 Ay / 1 Yıl)</div>
+      <div class="sim-controls">
+        <label for="sim-stars" style="font-size:13px;font-weight:700;">Yüklenen Yıldız (⭐):</label>
+        <input id="sim-stars" type="number" min="1" step="1" value="100" oninput="simTablosunuGuncelle()" />
+        <span class="sub" style="margin:0;">365. gün sonunda 2.0x toplam hak (Net +1.0x kâr)</span>
+      </div>
+      <div class="sim-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vade</th>
+              <th>5x Hız Puanı</th>
+              <th>Vade Sonu ⭐</th>
+              <th>Net Kâr (⭐)</th>
+            </tr>
+          </thead>
+          <tbody id="sim-tbody"></tbody>
+        </table>
+      </div>
+      <div class="note">
+        * 1 gün, 1 hafta ve 1 ay adımlarında ana Yıldız kasası kilitli kalır; 5x hasat çarpanıyla hızla puan birikir. 1 yıl (365. gün) sonunda 2x Yıldız hakkı açılır.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Durum</div>
+    <div class="log" id="status-log">Hazır.</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    const STORAGE_KEY = "ali_babanin_ciftligi_5x_2x_v12";
+    const BIR_YIL_MS = 365 * 24 * 60 * 60 * 1000;
+    const HASAT_CARPANI_5X = 5;
+    const MIN_YATIRIM_USD = 1.0;
+    const MAX_CEKIM_USD = 1000.0;
+    const YILDIZ_BIRIM_USD = 0.02;
+    const MAX_HAYVAN_SEVIYE = 5;
+    const MAX_TARLA_SEVIYE = 5;
+
+    const REF_KADEMELERI = [
+      { id: "ref_1", kisi: 1, baslik: "1 Arkadaş Daveti", odulJeton: 100, odulPuan: 500 },
+      { id: "ref_3", kisi: 3, baslik: "3 Arkadaş Daveti", odulJeton: 350, odulPuan: 1750 },
+      { id: "ref_5", kisi: 5, baslik: "5 Arkadaş Daveti", odulJeton: 650, odulPuan: 3250 },
+      { id: "ref_10", kisi: 10, baslik: "10 Arkadaş (Çiftlik Elçisi)", odulJeton: 1500, odulPuan: 7500 },
+      { id: "ref_25", kisi: 25, baslik: "25 Arkadaş (Hasat Ustası)", odulJeton: 4000, odulPuan: 20000 }
+    ];
+
+    const VARSAYILAN_HAYVANLAR = [
+      { id: "tavuk", ad: "Köy Tavuğu", ikon: "🐔", sahip: true, seviye: 1, maliyet: 0, urun: "yumurta", urunAd: "Yumurta", urunIkon: "🥚", uretim: 2, satisJeton: 35, satisPuan: 175 },
+      { id: "kovan", ad: "Bal Kovanı", ikon: "🐝", sahip: false, seviye: 1, maliyet: 350, urun: "bal", urunAd: "Bal", urunIkon: "🍯", uretim: 1, satisJeton: 110, satisPuan: 550 },
+      { id: "keci", ad: "Saanen Keçisi", ikon: "🐐", sahip: false, seviye: 1, maliyet: 750, urun: "sut", urunAd: "Süt", urunIkon: "🥛", uretim: 2, satisJeton: 175, satisPuan: 875 },
+      { id: "kaz", ad: "Mera Kazı", ikon: "🪿", sahip: false, seviye: 1, maliyet: 1300, urun: "yun", urunAd: "Yün", urunIkon: "🪶", uretim: 2, satisJeton: 270, satisPuan: 1350 },
+      { id: "inek", ad: "Simental İneği", ikon: "🐄", sahip: false, seviye: 1, maliyet: 2400, urun: "kaymak", urunAd: "Kaymak", urunIkon: "🧈", uretim: 2, satisJeton: 420, satisPuan: 2100 },
+      { id: "koyun", ad: "Karaman Koyunu", ikon: "🐑", sahip: false, seviye: 1, maliyet: 4200, urun: "post", urunAd: "Kırkım Yünü", urunIkon: "🧶", uretim: 2, satisJeton: 680, satisPuan: 3400 },
+      { id: "at", ad: "Çiftlik Tayı", ikon: "🐴", sahip: false, seviye: 1, maliyet: 7500, urun: "tay_gucu", urunAd: "Çiftlik Nalı", urunIkon: "🪙", uretim: 1, satisJeton: 1350, satisPuan: 6750 },
+      { id: "devekus", ad: "Egzotik Devekuşu", ikon: "🦃", sahip: false, seviye: 1, maliyet: 12500, urun: "tuy", urunAd: "Egzotik Tüy", urunIkon: "👑", uretim: 1, satisJeton: 2300, satisPuan: 11500 }
+    ];
+
+    function hayvanUretimMiktari(h) {
+      const lv = Math.max(1, Math.min(MAX_HAYVAN_SEVIYE, Number(h.seviye) || 1));
+      return h.uretim * lv;
+    }
+
+    function hayvanYukseltmeMaliyeti(h) {
+      const temel = h.maliyet > 0 ? h.maliyet : 250;
+      const lv = Math.max(1, Number(h.seviye) || 1);
+      return Math.round(temel * 0.65 * lv);
+    }
+
+    const varsayilanDurum = {
+      jeton: 100,
+      puan5x: 0,
+      ciftlikXp: 0,
+      ambarSeviye: 1,
+      otomatikUretimAktif: false,
+      wpPaylasimTarih: "",
+      wpGunlukPaylasim: 0,
+      reklamKampanyalar: [],
+      yildizHarcanan: 0,
+      yatirilanUsd: 0,
+      cekilenUsd: 0,
+      acilanOdulJeton: 0,
+      davetSayisi: 0,
+      alinanRefKademeler: [],
+      gunlukSeri: 0,
+      sonGunlukTarih: "",
+      hasatSayisi: 0,
+      satisSayisi: 0,
+      alinanGorevler: [],
+      ambar: { yumurta: 0, bal: 0, sut: 0, yun: 0, kaymak: 0, post: 0, tay_gucu: 0, tuy: 0 },
+      hayvanlar: JSON.parse(JSON.stringify(VARSAYILAN_HAYVANLAR)),
+      tarlalar: [
+        { ad: "1. Tarla", durum: "Boş", seviye: 1 },
+        { ad: "2. Tarla", durum: "Boş", seviye: 1 },
+        { ad: "3. Tarla", durum: "Boş", seviye: 1 },
+        { ad: "4. Tarla", durum: "Boş", seviye: 1 }
+      ],
+      kilitliOduller: []
+    };
+
+    function hayvanListesiniBirlestir(kayitliListe) {
+      const liste = Array.isArray(kayitliListe) ? kayitliListe : [];
+      return VARSAYILAN_HAYVANLAR.map((vars) => {
+        const bulunan = liste.find((x) => x && x.id === vars.id);
+        return {
+          ...vars,
+          sahip: typeof bulunan?.sahip === "boolean" ? bulunan.sahip : vars.sahip,
+          seviye: typeof bulunan?.seviye === "number"
+            ? Math.max(1, Math.min(MAX_HAYVAN_SEVIYE, bulunan.seviye))
+            : vars.seviye
+        };
+      });
+    }
+
+    function ambarBirlestir(kayitliAmbar) {
+      const a = kayitliAmbar && typeof kayitliAmbar === "object" ? kayitliAmbar : {};
+      const sonuc = {};
+      VARSAYILAN_HAYVANLAR.forEach((h) => {
+        sonuc[h.urun] = typeof a[h.urun] === "number" ? a[h.urun] : 0;
+      });
+      return sonuc;
+    }
+
+    function kaydiYukle() {
+      try {
+        const ham = localStorage.getItem(STORAGE_KEY);
+        if (!ham) return JSON.parse(JSON.stringify(varsayilanDurum));
+        const p = JSON.parse(ham);
+        const yildiz = typeof p.yildizHarcanan === "number" ? p.yildizHarcanan : 0;
+        return {
+          jeton: typeof p.jeton === "number" ? p.jeton : 100,
+          puan5x: typeof p.puan5x === "number" ? p.puan5x : 0,
+          ciftlikXp: typeof p.ciftlikXp === "number" ? p.ciftlikXp : 0,
+          ambarSeviye: typeof p.ambarSeviye === "number" ? Math.max(1, Math.min(10, p.ambarSeviye)) : 1,
+          otomatikUretimAktif: typeof p.otomatikUretimAktif === "boolean" ? p.otomatikUretimAktif : false,
+          wpPaylasimTarih: typeof p.wpPaylasimTarih === "string" ? p.wpPaylasimTarih : "",
+          wpGunlukPaylasim: typeof p.wpGunlukPaylasim === "number" ? p.wpGunlukPaylasim : 0,
+          reklamKampanyalar: Array.isArray(p.reklamKampanyalar) ? p.reklamKampanyalar : [],
+          yildizHarcanan: yildiz,
+          yatirilanUsd: typeof p.yatirilanUsd === "number" ? p.yatirilanUsd : Number((yildiz * YILDIZ_BIRIM_USD).toFixed(2)),
+          cekilenUsd: typeof p.cekilenUsd === "number" ? Math.min(MAX_CEKIM_USD, Math.max(0, p.cekilenUsd)) : 0,
+          acilanOdulJeton: typeof p.acilanOdulJeton === "number" ? p.acilanOdulJeton : 0,
+          davetSayisi: typeof p.davetSayisi === "number" ? p.davetSayisi : 0,
+          alinanRefKademeler: Array.isArray(p.alinanRefKademeler) ? p.alinanRefKademeler : [],
+          gunlukSeri: typeof p.gunlukSeri === "number" ? p.gunlukSeri : 0,
+          sonGunlukTarih: typeof p.sonGunlukTarih === "string" ? p.sonGunlukTarih : "",
+          hasatSayisi: typeof p.hasatSayisi === "number" ? p.hasatSayisi : 0,
+          satisSayisi: typeof p.satisSayisi === "number" ? p.satisSayisi : 0,
+          alinanGorevler: Array.isArray(p.alinanGorevler) ? p.alinanGorevler : [],
+          ambar: ambarBirlestir(p.ambar),
+          hayvanlar: hayvanListesiniBirlestir(p.hayvanlar),
+          tarlalar: Array.isArray(p.tarlalar) && p.tarlalar.length === 4
+            ? p.tarlalar.map((t, i) => ({
+                ad: typeof t?.ad === "string" ? t.ad : `${i + 1}. Tarla`,
+                durum: t?.durum === "Ekili" ? "Ekili" : "Boş",
+                seviye: typeof t?.seviye === "number" ? Math.max(1, Math.min(MAX_TARLA_SEVIYE, t.seviye)) : 1
+              }))
+            : JSON.parse(JSON.stringify(varsayilanDurum.tarlalar)),
+          kilitliOduller: Array.isArray(p.kilitliOduller) ? p.kilitliOduller : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(varsayilanDurum));
+      }
+    }
+
+    function kaydiSakla() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = kaydiYukle();
+
+    function minYatirimSaglandiMi() {
+      return state.yatirilanUsd >= MIN_YATIRIM_USD;
+    }
+
+    function kalanCekimLimitiUsd() {
+      return Math.max(0, Number((MAX_CEKIM_USD - state.cekilenUsd).toFixed(2)));
+    }
+
+    function cekimLimitiDolduMu() {
+      return state.cekilenUsd >= MAX_CEKIM_USD;
+    }
+
+    function sekmeAc(sekmeAdi, btnEl) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const hedef = document.getElementById("panel-" + sekmeAdi);
+      if (hedef) hedef.classList.add("active");
+    }
+
+    function seviyeBilgisi() {
+      const puan = state.puan5x;
+      if (puan >= 20000) return "Seviye 5 • Büyük Çiftlik Patronu";
+      if (puan >= 7500) return "Seviye 4 • Altın Hasatçı";
+      if (puan >= 2500) return "Seviye 3 • Usta Çiftçi";
+      if (puan >= 800) return "Seviye 2 • Bereketli Tarlacı";
+      return "Seviye 1 • Acemi Çiftçi";
+    }
+
+    function davetLinkiOlustur() {
+      const uid = tg?.initDataUnsafe?.user?.id || "ciftci";
+      const botUser = tg?.initDataUnsafe?.receiver?.username || "AliBabaninCiftligiBot";
+      return `https://t.me/${botUser}?startapp=ref_${uid}`;
+    }
+
+    function davetLinkKopyala() {
+      const link = davetLinkiOlustur();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => {
+          logYaz("Davet bağlantısı kopyalandı: " + link);
+        }).catch(() => {
+          logYaz("Davet bağlantısı: " + link);
+        });
+      } else {
+        logYaz("Davet bağlantısı: " + link);
+      }
+    }
+
+    function davetPaylas() {
+      const link = davetLinkiOlustur();
+      const metin = encodeURIComponent("🌾 Ali Babanın Çiftliği'ne katıl! 5x hasat hızıyla puan kas ve çiftliğini büyüt:");
+      const paylasUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${metin}`;
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(paylasUrl);
+      } else {
+        window.open(paylasUrl, "_blank");
+      }
+    }
+
+    function testReferansEkle() {
+      state.davetSayisi += 1;
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`Davet sayacı güncellendi. Toplam davet: ${state.davetSayisi} kişi.`);
+    }
+
+    function refOdulleriTopla() {
+      const uygunlar = REF_KADEMELERI.filter(
+        (k) => state.davetSayisi >= k.kisi && !state.alinanRefKademeler.includes(k.id)
+      );
+      if (uygunlar.length === 0) {
+        logYaz("Şu an toplanabilecek yeni referans kademe ödülü bulunmuyor.");
+        return;
+      }
+      let topJeton = 0;
+      let topPuan = 0;
+      uygunlar.forEach((k) => {
+        state.alinanRefKademeler.push(k.id);
+        topJeton += k.odulJeton;
+        topPuan += k.odulPuan;
+      });
+      state.jeton += topJeton;
+      state.puan5x += topPuan;
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`Referans ödülleri alındı! +${topJeton} Jeton ve +${topPuan} 5x Puan eklendi.`);
+    }
+
+    const REKLAM_MALIYET_JETON = 40;
+    const REKLAM_ODUL_JETON = 75;
+
+    function reklamVerVeJetonKazan() {
+      if (state.jeton < REKLAM_MALIYET_JETON) {
+        const eksik = REKLAM_MALIYET_JETON - state.jeton;
+        logYaz(`Reklam vermek için ${REKLAM_MALIYET_JETON} Jeton gerekli (${eksik} Jeton eksik).`);
+        return;
+      }
+
+      const baslikEl = document.getElementById("ad-title-input");
+      const urlEl = document.getElementById("ad-url-input");
+      const baslik = (baslikEl?.value || "").trim() || "🌾 Ali Babanın Çiftliği — 5x Hasat Daveti";
+      const hedefLink = (urlEl?.value || "").trim() || davetLinkiOlustur();
+
+      state.jeton = state.jeton - REKLAM_MALIYET_JETON + REKLAM_ODUL_JETON;
+      const puanKazanci = REKLAM_ODUL_JETON * HASAT_CARPANI_5X;
+      state.puan5x += puanKazanci;
+      state.reklamKampanyalar.unshift({
+        id: "ad_" + Date.now(),
+        baslik,
+        hedefLink,
+        paylasimSayisi: 0,
+        tarih: new Date().toLocaleDateString("tr-TR")
+      });
+      if (state.reklamKampanyalar.length > 6) {
+        state.reklamKampanyalar = state.reklamKampanyalar.slice(0, 6);
+      }
+      if (baslikEl) baslikEl.value = "";
+      if (urlEl) urlEl.value = "";
+
+      xpEkle(25, "Reklam yayını");
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`📢 Reklam yayına alındı: "${baslik}" • +${REKLAM_ODUL_JETON} Jeton ödül, +${puanKazanci} 5x Puan ve +25 XP eklendi!`);
+    }
+
+    function reklamiWhatsAppPaylas(index = 0) {
+      const bugunkuAdet = wpGunlukSayacSenkronize();
+      if (bugunkuAdet >= WP_GUNLUK_LIMIT) {
+        logYaz(`Bugünkü WhatsApp paylaşım jeton sınırına (${WP_GUNLUK_LIMIT}/${WP_GUNLUK_LIMIT}) ulaştın. Yarın tekrar paylaşabilirsin!`);
+        ekraniGuncelle();
+        return;
+      }
+
+      const kampanya = state.reklamKampanyalar[index];
+      const baslik = kampanya ? kampanya.baslik : "🌾 Ali Babanın Çiftliği";
+      const link = kampanya ? kampanya.hedefLink : davetLinkiOlustur();
+      const mesaj = `${baslik} — Katıl ve kazan: ${link}`;
+      const wpUrl = `https://wa.me/?text=${encodeURIComponent(mesaj)}`;
+
+      try {
+        window.open(wpUrl, "_blank", "noopener,noreferrer");
+      } catch (e) {}
+
+      if (kampanya) {
+        kampanya.paylasimSayisi = (Number(kampanya.paylasimSayisi) || 0) + 1;
+      }
+      state.wpGunlukPaylasim = bugunkuAdet + 1;
+      const kazanilanPuan = WP_PAYLASIM_JETON * HASAT_CARPANI_5X;
+      state.jeton += WP_PAYLASIM_JETON;
+      state.puan5x += kazanilanPuan;
+      xpEkle(20, "Reklam WhatsApp paylaşımı");
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`💬 Reklam WhatsApp'ta paylaşıldı (${state.wpGunlukPaylasim}/${WP_GUNLUK_LIMIT})! +${WP_PAYLASIM_JETON} Jeton ve +${kazanilanPuan} 5x Puan eklendi.`);
+    }
+
+    const WP_PAYLASIM_JETON = 50;
+    const WP_GUNLUK_LIMIT = 5;
+
+    function wpGunlukSayacSenkronize() {
+      const bugun = new Date().toISOString().slice(0, 10);
+      if (state.wpPaylasimTarih !== bugun) {
+        state.wpPaylasimTarih = bugun;
+        state.wpGunlukPaylasim = 0;
+      }
+      return state.wpGunlukPaylasim;
+    }
+
+    function whatsappPaylasJetonKazan() {
+      const bugunkuAdet = wpGunlukSayacSenkronize();
+      if (bugunkuAdet >= WP_GUNLUK_LIMIT) {
+        logYaz(`Bugünkü WhatsApp paylaşım jeton sınırına (${WP_GUNLUK_LIMIT}/${WP_GUNLUK_LIMIT}) ulaştın. Yarın tekrar paylaşabilirsin!`);
+        ekraniGuncelle();
+        return;
+      }
+
+      const link = davetLinkiOlustur();
+      const mesaj = `🌾 Ali Babanın Çiftliği'ne katıl! 5x hasat çarpanı, hayvan seviyeleri ve 2x kasa seni bekliyor: ${link}`;
+      const wpUrl = `https://wa.me/?text=${encodeURIComponent(mesaj)}`;
+
+      try {
+        window.open(wpUrl, "_blank", "noopener,noreferrer");
+      } catch (e) {}
+
+      state.wpGunlukPaylasim = bugunkuAdet + 1;
+      const kazanilanPuan = WP_PAYLASIM_JETON * HASAT_CARPANI_5X;
+      state.jeton += WP_PAYLASIM_JETON;
+      state.puan5x += kazanilanPuan;
+      xpEkle(20, "WhatsApp paylaşımı");
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(
+        `💬 WhatsApp paylaşımı kaydedildi (${state.wpGunlukPaylasim}/${WP_GUNLUK_LIMIT})! +${WP_PAYLASIM_JETON} Jeton ve +${kazanilanPuan} 5x Puan eklendi.`
+      );
+    }
+
+    function gunlukBonusAl() {
+      const bugun = new Date().toISOString().slice(0, 10);
+      if (state.sonGunlukTarih === bugun) {
+        logYaz("Bugünkü günlük bonus zaten alındı. Yarın tekrar uğra!");
+        return;
+      }
+      state.sonGunlukTarih = bugun;
+      state.gunlukSeri += 1;
+      const bonusJeton = 50 + Math.min(state.gunlukSeri * 10, 100);
+      const bonusPuan = bonusJeton * HASAT_CARPANI_5X;
+      state.jeton += bonusJeton;
+      state.puan5x += bonusPuan;
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`Günlük bonus (${state.gunlukSeri}. gün serisi): +${bonusJeton} Jeton ve +${bonusPuan} 5x Puan!`);
+    }
+
+    function hayvanIslem(idx, sessiz = false) {
+      const h = state.hayvanlar[idx];
+      if (!h) return false;
+      if (!h.sahip) {
+        const gerekenLv = hayvanGerekenSeviye(h);
+        const mevcutCiftlikLv = ciftlikSeviyeDetay().seviye;
+        if (mevcutCiftlikLv < gerekenLv) {
+          if (!sessiz) {
+            logYaz(`${h.ad} için Çiftlik Seviye ${gerekenLv} gerekli (Mevcut: Seviye ${mevcutCiftlikLv}).`);
+          }
+          return false;
+        }
+        if (state.jeton < h.maliyet) {
+          if (!sessiz) {
+            const eksik = h.maliyet - state.jeton;
+            logYaz(`${h.ad} almak için ${h.maliyet.toLocaleString("tr-TR")} Jeton gerekli (${eksik.toLocaleString("tr-TR")} Jeton eksik).`);
+          }
+          return false;
+        }
+        state.jeton -= h.maliyet;
+        h.sahip = true;
+        h.seviye = 1;
+        xpEkle(60, `${h.ad} alımı`);
+        kaydiSakla();
+        ekraniGuncelle();
+        if (!sessiz) logYaz(`${h.ad} (Lv.1) çiftliğine eklendi! +60 XP • Artık ${h.urunAd} üretebilirsin.`);
+        return true;
+      }
+      const uretimAdet = hayvanUretimMiktari(h);
+      const eklenen = ambaraUrunEkle(h.urun, uretimAdet);
+      if (eklenen <= 0) {
+        if (!sessiz) logYaz(`📦 Ambar dolu (${toplamAmbarUrunu().toLocaleString("tr-TR")}/${ambarKapasitesi().toLocaleString("tr-TR")})! Pazar veya Ambar yükseltmesi gerekli.`);
+        return false;
+      }
+      state.puan5x += eklenen * 100 * HASAT_CARPANI_5X;
+      xpEkle(eklenen * 15, `${h.ad} üretimi`);
+      kaydiSakla();
+      ekraniGuncelle();
+      const kisitNotu = eklenen < uretimAdet ? ` (Ambar kapasitesi nedeniyle ${eklenen}/${uretimAdet} sığdı)` : "";
+      if (!sessiz) logYaz(`${h.ad} (Lv.${h.seviye}) üretim yaptı: +${eklenen} ${h.urunAd}${kisitNotu} ve +${eklenen * 15} XP eklendi.`);
+      return true;
+    }
+
+    function hayvanYukselt(idx) {
+      const h = state.hayvanlar[idx];
+      if (!h || !h.sahip) {
+        logYaz("Önce bu hayvana sahip olmalısın.");
+        return;
+      }
+      if (h.seviye >= MAX_HAYVAN_SEVIYE) {
+        logYaz(`${h.ad} zaten maksimum seviyede (Lv.${MAX_HAYVAN_SEVIYE}).`);
+        return;
+      }
+      const bedel = hayvanYukseltmeMaliyeti(h);
+      if (state.jeton < bedel) {
+        const eksik = bedel - state.jeton;
+        logYaz(`${h.ad} seviyesini yükseltmek için ${bedel.toLocaleString("tr-TR")} Jeton gerekli (${eksik.toLocaleString("tr-TR")} Jeton eksik).`);
+        return;
+      }
+      state.jeton -= bedel;
+      h.seviye += 1;
+      xpEkle(45 * h.seviye, `${h.ad} seviye atlama`);
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`${h.ad} Lv.${h.seviye} seviyesine yükseltildi! Üretim miktarı: +${hayvanUretimMiktari(h)} ${h.urunAd}.`);
+    }
+
+    function tumHayvanlariUret() {
+      let uretilenAdet = 0;
+      state.hayvanlar.forEach((h, idx) => {
+        if (h.sahip && hayvanIslem(idx, true)) {
+          uretilenAdet += 1;
+        }
+      });
+      if (uretilenAdet > 0) {
+        logYaz(`${uretilenAdet} aktif hayvan için toplu üretim tamamlandı ve ambara eklendi!`);
+      } else {
+        logYaz("Üretim yapılabilecek aktif hayvan bulunamadı.");
+      }
+    }
+
+    const MAX_CIFTLIK_SEVIYE = 10;
+    const XP_PER_SEVIYE = 300;
+
+    function ciftlikSeviyeDetay() {
+      const xp = Math.max(0, Number(state.ciftlikXp) || 0);
+      const seviye = Math.min(MAX_CIFTLIK_SEVIYE, Math.floor(xp / XP_PER_SEVIYE) + 1);
+      const mevcutSeviyeTabanXp = (seviye - 1) * XP_PER_SEVIYE;
+      const sonrakiSeviyeXp = seviye * XP_PER_SEVIYE;
+      const ilerlemeXp = seviye >= MAX_CIFTLIK_SEVIYE ? XP_PER_SEVIYE : (xp - mevcutSeviyeTabanXp);
+      const yuzde = seviye >= MAX_CIFTLIK_SEVIYE ? 100 : Math.min(100, Math.round((ilerlemeXp / XP_PER_SEVIYE) * 100));
+      return { xp, seviye, ilerlemeXp, XP_PER_SEVIYE, yuzde, sonrakiSeviyeXp };
+    }
+
+    function xpEkle(miktar, neden = "") {
+      const ek = Math.max(0, Number(miktar) || 0);
+      if (ek <= 0) return;
+      const onceki = ciftlikSeviyeDetay().seviye;
+      state.ciftlikXp = (Number(state.ciftlikXp) || 0) + ek;
+      const yeni = ciftlikSeviyeDetay().seviye;
+      if (yeni > onceki) {
+        const bonusJeton = yeni * 50;
+        state.jeton += bonusJeton;
+        logYaz(`🎉 Çiftlik Seviye ${yeni} oldu! +${bonusJeton} Jeton ve yeni kademe bonusları açıldı${neden ? " (" + neden + ")" : ""}.`);
+      }
+    }
+
+    function hayvanGerekenSeviye(h) {
+      const map = {
+        tavuk: 1,
+        kovan: 1,
+        keci: 2,
+        kaz: 2,
+        inek: 3,
+        koyun: 4,
+        at: 5,
+        devekus: 6
+      };
+      return map[h.id] || 1;
+    }
+
+    function gununUrunuBilgisi() {
+      const gunIndex = Math.floor(Date.now() / (24 * 60 * 60 * 1000));
+      const seciliHayvan = VARSAYILAN_HAYVANLAR[gunIndex % VARSAYILAN_HAYVANLAR.length];
+      return {
+        urun: seciliHayvan.urun,
+        urunAd: seciliHayvan.urunAd,
+        urunIkon: seciliHayvan.urunIkon,
+        hayvanAd: seciliHayvan.ad,
+        carpan: 1.5
+      };
+    }
+
+    function gununUrunuCarpani(tur) {
+      const g = gununUrunuBilgisi();
+      return g.urun === tur ? g.carpan : 1.0;
+    }
+
+    const MAX_AMBAR_SEVIYE = 10;
+    const TEMEL_AMBAR_KAPASITE = 100000;
+
+    function ambarKapasitesi(seviye = state.ambarSeviye) {
+      const lv = Math.max(1, Math.min(MAX_AMBAR_SEVIYE, Number(seviye) || 1));
+      return TEMEL_AMBAR_KAPASITE * Math.pow(2, lv - 1);
+    }
+
+    function ambarYukseltmeMaliyeti(seviye = state.ambarSeviye) {
+      const lv = Math.max(1, Math.min(MAX_AMBAR_SEVIYE, Number(seviye) || 1));
+      return Math.round(500 * Math.pow(1.65, lv - 1));
+    }
+
+    function toplamAmbarUrunu() {
+      return Object.values(state.ambar).reduce((t, v) => t + (Number(v) || 0), 0);
+    }
+
+    function ambaraUrunEkle(tur, miktar) {
+      const ekIstegi = Math.max(0, Number(miktar) || 0);
+      if (ekIstegi <= 0) return 0;
+      const kapasite = ambarKapasitesi();
+      const mevcut = toplamAmbarUrunu();
+      const bosYer = Math.max(0, kapasite - mevcut);
+      const eklenecek = Math.min(ekIstegi, bosYer);
+      if (eklenecek > 0) {
+        state.ambar[tur] = (state.ambar[tur] || 0) + eklenecek;
+      }
+      return eklenecek;
+    }
+
+    function ambarYukselt() {
+      const lv = Math.max(1, Math.min(MAX_AMBAR_SEVIYE, Number(state.ambarSeviye) || 1));
+      if (lv >= MAX_AMBAR_SEVIYE) {
+        logYaz(`Ambar zaten maksimum seviyede (Lv.${MAX_AMBAR_SEVIYE} • ${ambarKapasitesi(MAX_AMBAR_SEVIYE).toLocaleString("tr-TR")} kapasite).`);
+        return;
+      }
+      const bedel = ambarYukseltmeMaliyeti(lv);
+      if (state.jeton < bedel) {
+        const eksik = bedel - state.jeton;
+        logYaz(`Ambarı Lv.${lv + 1} seviyesine yükseltmek için ${bedel.toLocaleString("tr-TR")} Jeton gerekli (${eksik.toLocaleString("tr-TR")} Jeton eksik).`);
+        return;
+      }
+      state.jeton -= bedel;
+      state.ambarSeviye = lv + 1;
+      xpEkle(50 * state.ambarSeviye, `Ambar Lv.${state.ambarSeviye}`);
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`📦 Ambar Lv.${state.ambarSeviye} oldu! Yeni kapasite: ${ambarKapasitesi(state.ambarSeviye).toLocaleString("tr-TR")} ürün.`);
+    }
+
+    function hayvanUrunCarpani(tur) {
+      const h = state.hayvanlar.find((x) => x.urun === tur);
+      const lv = h && h.sahip ? Math.max(1, Math.min(MAX_HAYVAN_SEVIYE, Number(h.seviye) || 1)) : 1;
+      return 1 + (lv - 1) * 0.15;
+    }
+
+    function urunSat(tur, birimJeton, birimPuan) {
+      const adet = state.ambar[tur] || 0;
+      if (adet <= 0) {
+        logYaz("Ambarında satılacak ürün bulunmuyor.");
+        return;
+      }
+      const carpan = hayvanUrunCarpani(tur) * gununUrunuCarpani(tur);
+      const kazanilanJeton = Math.round(adet * birimJeton * carpan);
+      const kazanilanPuan = Math.round(adet * birimPuan * carpan);
+      state.ambar[tur] = 0;
+      state.jeton += kazanilanJeton;
+      state.puan5x += kazanilanPuan;
+      state.satisSayisi += adet;
+      xpEkle(adet * 20, "pazar satışı");
+      kaydiSakla();
+      ekraniGuncelle();
+      const gunBonusEtiket = gununUrunuCarpani(tur) > 1 ? " (Günün Ürünü 1.5x aktif!)" : "";
+      logYaz(`Pazar satışı tamamlandı${gunBonusEtiket}! ${adet} ürün satıldı: +${kazanilanJeton.toLocaleString("tr-TR")} Jeton & +${kazanilanPuan.toLocaleString("tr-TR")} 5x Puan.`);
+    }
+
+    function puanJetonaCevir() {
+      if (state.puan5x < 1000) {
+        logYaz("Dönüşüm için en az 1.000 5x Puan gerekir.");
+        return;
+      }
+      state.puan5x -= 1000;
+      state.jeton += 60;
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz("1.000 5x Puan dönüştürüldü: +60 Jeton eklendi.");
+    }
+
+    function gorevAl(gorevId) {
+      if (state.alinanGorevler.includes(gorevId)) {
+        logYaz("Bu görev ödülü zaten alındı.");
+        return;
+      }
+      if (gorevId === "g_hasat3" && state.hasatSayisi >= 3) {
+        state.alinanGorevler.push(gorevId);
+        state.jeton += 80;
+        state.puan5x += 400;
+        kaydiSakla();
+        ekraniGuncelle();
+        logYaz("3 Hasat görevi tamamlandı! +80 Jeton ve +400 5x Puan eklendi.");
+      } else if (gorevId === "g_pazar1" && state.satisSayisi >= 1) {
+        state.alinanGorevler.push(gorevId);
+        state.jeton += 100;
+        state.puan5x += 500;
+        kaydiSakla();
+        ekraniGuncelle();
+        logYaz("Pazar Satışı görevi tamamlandı! +100 Jeton ve +500 5x Puan eklendi.");
+      } else {
+        logYaz("Görev şartı henüz tamamlanmadı.");
+      }
+    }
+
+    function simTablosunuGuncelle() {
+      const inputEl = document.getElementById("sim-stars");
+      const tbody = document.getElementById("sim-tbody");
+      if (!inputEl || !tbody) return;
+
+      const anaStar = Math.max(1, Number(inputEl.value) || 100);
+      const bazPuan = anaStar * 100;
+
+      const satirlar = [
+        {
+          vade: "1 Gün",
+          puan: bazPuan * 1 * HASAT_CARPANI_5X,
+          vadeSonuYildiz: "Kilitli (0 ⭐)",
+          netKarText: "0 ⭐ (5x Hız Aktif)",
+          karSinifi: ""
+        },
+        {
+          vade: "1 Hafta (7 Gün)",
+          puan: bazPuan * 7 * HASAT_CARPANI_5X,
+          vadeSonuYildiz: "Kilitli (0 ⭐)",
+          netKarText: "0 ⭐ (5x Hız Aktif)",
+          karSinifi: ""
+        },
+        {
+          vade: "1 Ay (30 Gün)",
+          puan: bazPuan * 30 * HASAT_CARPANI_5X,
+          vadeSonuYildiz: "Kilitli (0 ⭐)",
+          netKarText: "0 ⭐ (5x Hız Aktif)",
+          karSinifi: ""
+        },
+        {
+          vade: "1 Yıl (365 Gün)",
+          puan: bazPuan * 365 * HASAT_CARPANI_5X,
+          vadeSonuYildiz: `${(anaStar * 2).toLocaleString("tr-TR")} ⭐ (2x)`,
+          netKarText: `+${anaStar.toLocaleString("tr-TR")} ⭐ Net Kâr`,
+          karSinifi: "profit-pos"
+        }
+      ];
+
+      tbody.innerHTML = satirlar.map((s) => `
+        <tr>
+          <td><b>${s.vade}</b></td>
+          <td>${s.puan.toLocaleString("tr-TR")} Puan</td>
+          <td>${s.vadeSonuYildiz}</td>
+          <td class="${s.karSinifi}">${s.netKarText}</td>
+        </tr>
+      `).join("");
+    }
+
+    function logYaz(mesaj) {
+      document.getElementById("status-log").textContent = mesaj;
+    }
+
+    function toplamKilitliYildiz() {
+      return state.kilitliOduller
+        .filter((k) => !k.alindi)
+        .reduce((toplam, k) => toplam + (k.odulYildiz || 0), 0);
+    }
+
+    function vadesiGelenler() {
+      const simdi = Date.now();
+      return state.kilitliOduller.filter((k) => !k.alindi && simdi >= k.acilisTarihi);
+    }
+
+    function ekraniGuncelle() {
+      const kilitliStar = toplamKilitliYildiz();
+      const yatirimSaglandi = minYatirimSaglandiMi();
+      const limitDoldu = cekimLimitiDolduMu();
+      const kalanLimit = kalanCekimLimitiUsd();
+      const aktifHayvanSayisi = state.hayvanlar.filter((h) => h.sahip).length;
+      const toplamAmbar = toplamAmbarUrunu();
+      const kapasite = ambarKapasitesi();
+      const ambarLv = Math.max(1, Math.min(MAX_AMBAR_SEVIYE, Number(state.ambarSeviye) || 1));
+
+      document.getElementById("balance-box").innerHTML =
+        `Jeton: ${state.jeton.toLocaleString("tr-TR")} | 5x Puan: ${state.puan5x.toLocaleString("tr-TR")}<br />` +
+        `Ambar: ${toplamAmbar.toLocaleString("tr-TR")}/${kapasite.toLocaleString("tr-TR")} (Lv.${ambarLv})`;
+
+      document.getElementById("level-badge").textContent = seviyeBilgisi();
+      document.getElementById("streak-chip").textContent = `Günlük Seri: ${state.gunlukSeri} Gün`;
+      document.getElementById("barn-chip").textContent = `Hayvan: ${aktifHayvanSayisi}/${state.hayvanlar.length} • Ambar: ${toplamAmbar.toLocaleString("tr-TR")}/${kapasite.toLocaleString("tr-TR")}`;
+
+      const adChipEl = document.getElementById("ad-campaign-chip");
+      const adListEl = document.getElementById("ad-campaigns-list");
+      if (adChipEl) adChipEl.textContent = `Aktif İlan: ${state.reklamKampanyalar.length}`;
+      if (adListEl) {
+        if (state.reklamKampanyalar.length === 0) {
+          adListEl.innerHTML = `<div class="sub">Henüz reklam ilanı oluşturmadın. Yukarıdan ilan vererek kullanıcı çekebilirsin.</div>`;
+        } else {
+          adListEl.innerHTML = state.reklamKampanyalar.map((k, idx) => `
+            <div class="tier-item">
+              <div>
+                <b>${k.baslik}</b><br />
+                <span class="sub">${k.hedefLink} • WP Paylaşım: ${k.paylasimSayisi || 0}</span>
+              </div>
+              <button class="btn-soft" onclick="reklamiWhatsAppPaylas(${idx})">💬 WP (+50)</button>
+            </div>
+          `).join("");
+        }
+      }
+
+      const wpAdet = wpGunlukSayacSenkronize();
+      const wpChipEl = document.getElementById("wp-share-chip");
+      const wpBoxEl = document.getElementById("wp-share-box");
+      const wpBtnEl = document.getElementById("wp-share-btn");
+      if (wpChipEl) wpChipEl.textContent = `Bugün: ${wpAdet} / ${WP_GUNLUK_LIMIT}`;
+      if (wpBoxEl) {
+        const kalanHak = Math.max(0, WP_GUNLUK_LIMIT - wpAdet);
+        wpBoxEl.innerHTML =
+          `Paylaşım başına <b>+${WP_PAYLASIM_JETON} Jeton</b> ve <b>+${(WP_PAYLASIM_JETON * HASAT_CARPANI_5X).toLocaleString("tr-TR")} 5x Puan</b>.<br />` +
+          `Bugün kullanılan hak: <b>${wpAdet} / ${WP_GUNLUK_LIMIT}</b> (Kalan hak: <b>${kalanHak}</b>)`;
+      }
+      if (wpBtnEl) {
+        if (wpAdet >= WP_GUNLUK_LIMIT) {
+          wpBtnEl.disabled = true;
+          wpBtnEl.style.opacity = "0.65";
+          wpBtnEl.textContent = `✅ Günlük WhatsApp Limiti Doldu (${WP_GUNLUK_LIMIT}/${WP_GUNLUK_LIMIT})`;
+        } else {
+          wpBtnEl.disabled = false;
+          wpBtnEl.style.opacity = "1";
+          wpBtnEl.textContent = `💬 WhatsApp'ta Paylaş (+${WP_PAYLASIM_JETON} Jeton)`;
+        }
+      }
+
+      document.getElementById("quest-chip").textContent = `Hasat: ${state.hasatSayisi}/3`;
+      document.getElementById("ref-count-chip").textContent = `Davet: ${state.davetSayisi} Kişi`;
+      document.getElementById("ref-link-box").textContent = davetLinkiOlustur();
+      document.getElementById("market-total-chip").textContent = `Toplam Satış: ${state.satisSayisi}`;
+
+      const grid = document.getElementById("plots-grid");
+      grid.innerHTML = "";
+
+      state.tarlalar.forEach((tarla, idx) => {
+        const ekili = tarla.durum !== "Boş";
+        const lv = Math.max(1, Math.min(MAX_TARLA_SEVIYE, Number(tarla.seviye) || 1));
+        const hasatJeton = 40 * lv;
+        const hasatPuan5x = hasatJeton * HASAT_CARPANI_5X;
+        const yukseltBedel = 180 * lv;
+        const div = document.createElement("div");
+        div.className = "plot" + (ekili ? " planted" : "");
+        const ikon = ekili ? "🌾" : "🟫";
+        const butonMetni = ekili
+          ? `5x Hasat Et (+${hasatPuan5x.toLocaleString("tr-TR")} Puan)`
+          : "Tohum Ek (20 Jeton)";
+        const btnClass = ekili ? "btn-green harvest" : "btn-green";
+        const tarlaYukseltBtn = lv < MAX_TARLA_SEVIYE
+          ? `<button class="btn-upgrade" onclick="tarlaYukselt(${idx})">⬆️ Tarla Lv.${lv + 1} (${yukseltBedel.toLocaleString("tr-TR")} Jeton)</button>`
+          : `<button class="btn-upgrade" disabled style="opacity:0.65;cursor:default;">⭐ Tarla Maks. (Lv.${MAX_TARLA_SEVIYE})</button>`;
+        div.innerHTML = `
+          <div class="plot-icon">${ikon}</div>
+          <div class="plot-name">${tarla.ad} (Lv.${lv})</div>
+          <div class="plot-status">${tarla.durum} • Hasat: +${hasatJeton} Jeton</div>
+          <div class="animal-btns">
+            <button class="${btnClass}" onclick="tarlaIslem(${idx})">${butonMetni}</button>
+            ${tarlaYukseltBtn}
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+
+      const ciftlikLvInfo = ciftlikSeviyeDetay();
+      const autoBtnEl = document.getElementById("auto-prod-btn");
+      if (autoBtnEl) {
+        autoBtnEl.textContent = state.otomatikUretimAktif ? "🤖 Oto Üretim: Açık (10sn)" : "🤖 Oto Üretim: Kapalı";
+      }
+
+      const animalsGrid = document.getElementById("animals-grid");
+      animalsGrid.innerHTML = state.hayvanlar.map((h, idx) => {
+        const uretimAdet = hayvanUretimMiktari(h);
+        const yukseltBedel = hayvanYukseltmeMaliyeti(h);
+        const gerekenLv = hayvanGerekenSeviye(h);
+        const kilitli = !h.sahip && ciftlikLvInfo.seviye < gerekenLv;
+        const btnText = !h.sahip
+          ? (kilitli ? `🔒 Çiftlik Lv.${gerekenLv} Gerekli` : `Satın Al (${h.maliyet.toLocaleString("tr-TR")} Jeton)`)
+          : `Üret (+${uretimAdet} ${h.urunAd})`;
+
+        let yukseltBtn = "";
+        if (h.sahip) {
+          yukseltBtn = h.seviye < MAX_HAYVAN_SEVIYE
+            ? `<button class="btn-upgrade" onclick="hayvanYukselt(${idx})">⬆️ Lv.${h.seviye + 1} Yap (${yukseltBedel.toLocaleString("tr-TR")} Jeton)</button>`
+            : `<button class="btn-upgrade" disabled style="opacity:0.65;cursor:default;">⭐ Maks. Seviye (Lv.${MAX_HAYVAN_SEVIYE})</button>`;
+        }
+
+        return `
+          <div class="animal-card ${h.sahip ? "ready" : ""}">
+            <div class="animal-icon">${h.ikon}</div>
+            <div class="animal-name">${h.ad} ${h.sahip ? `(Lv.${h.seviye})` : ""}</div>
+            <div class="animal-meta">${h.sahip ? `Aktif • +${h.satisJeton} Jeton/${h.urunAd}` : `Fiyat: ${h.maliyet.toLocaleString("tr-TR")} Jeton • Kilit: Lv.${gerekenLv}`}</div>
+            <div class="animal-btns">
+              <button class="btn-green" ${kilitli ? 'disabled style="opacity:0.6;cursor:not-allowed;"' : ""} onclick="hayvanIslem(${idx})">${btnText}</button>
+              ${yukseltBtn}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const barnLvChip = document.getElementById("barn-level-chip");
+      const barnCapBox = document.getElementById("barn-capacity-box");
+      const barnUpgradeBtn = document.getElementById("barn-upgrade-btn");
+      if (barnLvChip) barnLvChip.textContent = `Ambar Lv.${ambarLv} / ${MAX_AMBAR_SEVIYE}`;
+      if (barnCapBox) {
+        const dolulukYuzde = kapasite > 0 ? Math.min(100, ((toplamAmbar / kapasite) * 100).toFixed(1)) : "0.0";
+        const sonrakiKapasite = ambarLv < MAX_AMBAR_SEVIYE ? ambarKapasitesi(ambarLv + 1) : kapasite;
+        barnCapBox.innerHTML =
+          `Mevcut Doluluk: <b>${toplamAmbar.toLocaleString("tr-TR")} / ${kapasite.toLocaleString("tr-TR")}</b> (%${dolulukYuzde})<br />` +
+          (ambarLv < MAX_AMBAR_SEVIYE
+            ? `Sonraki Seviye (Lv.${ambarLv + 1}): <b>${sonrakiKapasite.toLocaleString("tr-TR")}</b> Kapasite • Bedel: <b>${ambarYukseltmeMaliyeti(ambarLv).toLocaleString("tr-TR")} Jeton</b>`
+            : `Maksimum 10. seviyeye ulaşıldı (<b>${kapasite.toLocaleString("tr-TR")}</b> kapasite).`);
+      }
+      if (barnUpgradeBtn) {
+        if (ambarLv >= MAX_AMBAR_SEVIYE) {
+          barnUpgradeBtn.disabled = true;
+          barnUpgradeBtn.style.opacity = "0.65";
+          barnUpgradeBtn.textContent = `⭐ Ambar Maksimum Seviyede (Lv.${MAX_AMBAR_SEVIYE})`;
+        } else {
+          barnUpgradeBtn.disabled = false;
+          barnUpgradeBtn.style.opacity = "1";
+          barnUpgradeBtn.textContent = `📦 Ambar Lv.${ambarLv + 1} Yükselt (${ambarYukseltmeMaliyeti(ambarLv).toLocaleString("tr-TR")} Jeton)`;
+        }
+      }
+
+      const gununUrunu = gununUrunuBilgisi();
+      const dailyBannerEl = document.getElementById("daily-product-banner");
+      if (dailyBannerEl) {
+        dailyBannerEl.innerHTML =
+          `<div style="font-weight:800;font-size:13px;">🔥 Günün Ürünü: ${gununUrunu.urunIkon} ${gununUrunu.urunAd} (${gununUrunu.hayvanAd})</div>` +
+          `<div class="sub" style="margin-top:3px;">Bugün pazarda <b>${gununUrunu.carpan.toFixed(1)}x ekstra satış çarpanı</b> ile daha fazla Jeton ve 5x Puan kazandırır!</div>`;
+      }
+
+      const pazarRowsEl = document.getElementById("pazar-rows");
+      pazarRowsEl.innerHTML = state.hayvanlar.map((h) => {
+        const adet = state.ambar[h.urun] || 0;
+        const lvCarpan = hayvanUrunCarpani(h.urun);
+        const gunCarpan = gununUrunuCarpani(h.urun);
+        const toplamCarpan = lvCarpan * gunCarpan;
+        const birimJetonEfektif = Math.round(h.satisJeton * toplamCarpan);
+        const birimPuanEfektif = Math.round(h.satisPuan * toplamCarpan);
+        const rozet = gunCarpan > 1 ? ` • <b style="color:#c48418;">Günün Ürünü ${gunCarpan.toFixed(1)}x</b>` : "";
+        return `
+          <div class="pazar-row">
+            <div>
+              <div style="font-weight:700;">${h.urunIkon} ${h.urunAd} Satışı (<b>${adet}</b> adet)${rozet}</div>
+              <div class="sub">Birim başı +${birimJetonEfektif.toLocaleString("tr-TR")} Jeton & +${birimPuanEfektif.toLocaleString("tr-TR")} 5x Puan (Toplam çarpan: ${toplamCarpan.toFixed(2)}x)</div>
+            </div>
+            <button class="btn-green" style="width:auto;" onclick="urunSat('${h.urun}', ${h.satisJeton}, ${h.satisPuan})">Tümünü Sat</button>
+          </div>
+        `;
+      }).join("");
+
+      const gorevler = [
+        {
+          id: "g_hasat3",
+          baslik: "3 Tarla Hasadı Yap",
+          aciklama: "+80 Jeton & +400 5x Puan",
+          tamam: state.hasatSayisi >= 3
+        },
+        {
+          id: "g_pazar1",
+          baslik: "Köy Pazarında Ürün Sat",
+          aciklama: "+100 Jeton & +500 5x Puan",
+          tamam: state.satisSayisi >= 1
+        }
+      ];
+
+      document.getElementById("quests-list").innerHTML = gorevler.map((g) => {
+        const alindi = state.alinanGorevler.includes(g.id);
+        return `
+          <div class="quest-item ${alindi ? "done" : ""}">
+            <div>
+              <b>${g.baslik}</b><br />
+              <span class="sub">${g.aciklama}</span>
+            </div>
+            <button class="btn-soft" onclick="gorevAl('${g.id}')">
+              ${alindi ? "✅ Alındı" : (g.tamam ? "🎁 Ödülü Al" : "Devam")}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const tiersEl = document.getElementById("ref-tiers-list");
+      tiersEl.innerHTML = REF_KADEMELERI.map((k) => {
+        const alindi = state.alinanRefKademeler.includes(k.id);
+        const hazir = !alindi && state.davetSayisi >= k.kisi;
+        const durumRozet = alindi
+          ? "✅ Alındı"
+          : (hazir ? "🎁 Hazır" : `${Math.min(state.davetSayisi, k.kisi)}/${k.kisi}`);
+        return `
+          <div class="tier-item ${alindi ? "done" : ""}">
+            <div>
+              <b>${k.baslik}</b><br />
+              <span class="sub">+${k.odulJeton} Jeton & +${k.odulPuan} 5x Puan</span>
+            </div>
+            <span class="chip">${durumRozet}</span>
+          </div>
+        `;
+      }).join("");
+
+      const vaultEl = document.getElementById("vault-summary");
+      const aktifKilitler = state.kilitliOduller.filter((k) => !k.alindi);
+      if (aktifKilitler.length === 0) {
+        vaultEl.innerHTML =
+          `Henüz kilitli 1 yıllık 2x ödül paketi bulunmuyor.<br />` +
+          `Paket aldığında 365 gün vadeli 2x Yıldız ödülün burada görünür.`;
+      } else {
+        const enYakinBitis = Math.min(...aktifKilitler.map((k) => k.acilisTarihi));
+        const kalanGun = Math.max(0, Math.ceil((enYakinBitis - Date.now()) / (24 * 60 * 60 * 1000)));
+        const acilabilirAdet = vadesiGelenler().length;
+        vaultEl.innerHTML =
+          `Aktif 1 Yıllık Kasa: <b>${kilitliStar} ⭐</b> (2x vade sonu karşılığı)<br />` +
+          `En erken açılış: <b>${kalanGun} gün</b> sonra | Vadesi gelen paket: <b>${acilabilirAdet}</b>`;
+      }
+
+      const fleetEl = document.getElementById("fleet-summary");
+      const fleetChipEl = document.getElementById("fleet-chip");
+      if (fleetEl && fleetChipEl) {
+        const toplamHayvanLv = state.hayvanlar
+          .filter((h) => h.sahip)
+          .reduce((t, h) => t + (Number(h.seviye) || 1), 0);
+        const toplamTarlaLv = state.tarlalar
+          .reduce((t, tr) => t + (Number(tr.seviye) || 1), 0);
+        const sonrakiHayvan = state.hayvanlar.find((h) => !h.sahip);
+        fleetChipEl.textContent = `Çiftlik Lv.${ciftlikLvInfo.seviye} • ${ciftlikLvInfo.ilerlemeXp}/${ciftlikLvInfo.XP_PER_SEVIYE} XP`;
+        fleetEl.innerHTML =
+          `Çiftlik Seviyesi: <b>Seviye ${ciftlikLvInfo.seviye} / ${MAX_CIFTLIK_SEVIYE}</b> (XP: <b>${ciftlikLvInfo.ilerlemeXp} / ${ciftlikLvInfo.XP_PER_SEVIYE}</b> — <b>%${ciftlikLvInfo.yuzde}</b>)<br />` +
+          `Aktif Hayvan: <b>${aktifHayvanSayisi} / ${state.hayvanlar.length}</b> (Toplam Seviye: <b>Lv.${toplamHayvanLv}</b>) • Tarla: <b>Lv.${toplamTarlaLv} / Lv.${state.tarlalar.length * MAX_TARLA_SEVIYE}</b><br />` +
+          (sonrakiHayvan
+            ? `Sıradaki Hedef Hayvan: <b>${sonrakiHayvan.ad}</b> (${sonrakiHayvan.maliyet.toLocaleString("tr-TR")} Jeton • Kilit: Çiftlik Lv.${hayvanGerekenSeviye(sonrakiHayvan)})`
+            : `Tüm hayvan türleri açıldı! Seviyeleri <b>Lv.${MAX_HAYVAN_SEVIYE}</b> yapmaya devam edebilirsin.`);
+      }
+
+      const gateEl = document.getElementById("withdraw-gate-box");
+      if (gateEl) {
+        if (limitDoldu) {
+          gateEl.className = "gate-box capped";
+          gateEl.innerHTML = `🔒 <b>Kasa Çekim Durumu:</b> Yıllık/hesap çekim limitine ulaşıldı.`;
+        } else if (!yatirimSaglandi) {
+          gateEl.className = "gate-box";
+          gateEl.innerHTML = `🔒 <b>Kasa Durumu:</b> Kilitli ödül açıldığında vade ve şartlar kontrol edilir.`;
+        } else {
+          gateEl.className = "gate-box unlocked";
+          gateEl.innerHTML = `✅ <b>Kasa Durumu:</b> Vadesi gelen ödüller kontrol edilebilir.`;
+        }
+      }
+    }
+
+    function tarlaIslem(idx, sessiz = false) {
+      const tarla = state.tarlalar[idx];
+      if (tarla.durum === "Boş") {
+        if (state.jeton < 20) {
+          if (!sessiz) logYaz("Yeterli jeton yok. Yıldız marketten veya günlük bonustan jeton alabilirsin.");
+          return false;
+        }
+        state.jeton -= 20;
+        tarla.durum = "Ekili";
+        kaydiSakla();
+        ekraniGuncelle();
+        if (!sessiz) logYaz(`${tarla.ad} ekildi (5x hasat çarpanı hazır).`);
+        return true;
+      } else {
+        const lv = Math.max(1, Math.min(MAX_TARLA_SEVIYE, Number(tarla.seviye) || 1));
+        const temelKazanc = 40 * lv;
+        const kazanc5x = temelKazanc * HASAT_CARPANI_5X;
+        tarla.durum = "Boş";
+        state.jeton += temelKazanc;
+        state.puan5x += kazanc5x;
+        state.hasatSayisi += 1;
+        xpEkle(25 * lv, `${tarla.ad} hasadı`);
+        kaydiSakla();
+        ekraniGuncelle();
+        if (!sessiz) logYaz(`${tarla.ad} (Lv.${lv}) hasat edildi! +${temelKazanc} Jeton ve 5x çarpanla +${kazanc5x} Puan eklendi.`);
+        return true;
+      }
+    }
+
+    function tarlaYukselt(idx) {
+      const tarla = state.tarlalar[idx];
+      if (!tarla) return;
+      const lv = Math.max(1, Math.min(MAX_TARLA_SEVIYE, Number(tarla.seviye) || 1));
+      if (lv >= MAX_TARLA_SEVIYE) {
+        logYaz(`${tarla.ad} zaten maksimum seviyede (Lv.${MAX_TARLA_SEVIYE}).`);
+        return;
+      }
+      const bedel = 180 * lv;
+      if (state.jeton < bedel) {
+        const eksik = bedel - state.jeton;
+        logYaz(`${tarla.ad} seviyesini yükseltmek için ${bedel.toLocaleString("tr-TR")} Jeton gerekli (${eksik.toLocaleString("tr-TR")} Jeton eksik).`);
+        return;
+      }
+      state.jeton -= bedel;
+      tarla.seviye = lv + 1;
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`${tarla.ad} Lv.${tarla.seviye} seviyesine yükseltildi! Hasat getirisi: +${40 * tarla.seviye} Jeton.`);
+    }
+
+    function ekiliTarlalariHasatEt() {
+      let hasatAdedi = 0;
+      state.tarlalar.forEach((t, idx) => {
+        if (t.durum !== "Boş" && tarlaIslem(idx, true)) {
+          hasatAdedi += 1;
+        }
+      });
+      if (hasatAdedi > 0) {
+        logYaz(`Toplu hasat tamamlandı! ${hasatAdedi} ekili tarladan 5x puan ve jeton toplandı.`);
+      } else {
+        logYaz("Şu an hasat edilecek ekili tarla bulunmuyor.");
+      }
+    }
+
+    function otomatikUretimDegistir() {
+      state.otomatikUretimAktif = !state.otomatikUretimAktif;
+      kaydiSakla();
+      ekraniGuncelle();
+      if (state.otomatikUretimAktif) {
+        tumHayvanlariUret();
+        logYaz("Otomatik üretim açıldı! Aktif hayvanlar her 10 saniyede bir ambara ürün üretir.");
+      } else {
+        logYaz("Otomatik üretim kapatıldı.");
+      }
+    }
+
+    setInterval(() => {
+      if (!state.otomatikUretimAktif) return;
+      let uretilen = 0;
+      state.hayvanlar.forEach((h, idx) => {
+        if (h.sahip && hayvanIslem(idx, true)) {
+          uretilen += 1;
+        }
+      });
+      if (uretilen > 0) {
+        logYaz(`🤖 Oto üretim: ${uretilen} aktif hayvandan yeni ürünler ambara eklendi.`);
+      }
+    }, 10000);
+
+    function tumunuEkHasat() {
+      let islemAdedi = 0;
+      state.tarlalar.forEach((_, idx) => {
+        if (tarlaIslem(idx, true)) islemAdedi += 1;
+      });
+      if (islemAdedi > 0) {
+        logYaz(`${islemAdedi} tarlada toplu ekim/hasat işlemi tamamlandı!`);
+      } else {
+        logYaz("Toplu işlem yapılamadı (jeton yetersiz olabilir).");
+      }
+    }
+
+    function vadeOdulTalepEt() {
+      if (cekimLimitiDolduMu()) {
+        logYaz("Çekim limitine ulaşıldı.");
+        return;
+      }
+
+      if (!minYatirimSaglandiMi()) {
+        logYaz("Şu an açılabilir veya çekilebilir bir ödül bulunmuyor.");
+        return;
+      }
+
+      const uygunlar = vadesiGelenler();
+      if (uygunlar.length === 0) {
+        logYaz("Henüz 365 günü dolmuş kilitli 2x ödül bulunmuyor.");
+        return;
+      }
+
+      const kalanLimit = kalanCekimLimitiUsd();
+      let eklenenStar = 0;
+      let islenenUsd = 0;
+
+      for (const item of uygunlar) {
+        const odulStar = item.odulYildiz || 0;
+        const odulUsd = Number((odulStar * YILDIZ_BIRIM_USD).toFixed(2));
+        if (islenenUsd + odulUsd > kalanLimit) {
+          break;
+        }
+        item.alindi = true;
+        eklenenStar += odulStar;
+        islenenUsd = Number((islenenUsd + odulUsd).toFixed(2));
+      }
+
+      if (eklenenStar === 0) {
+        logYaz("Mevcut limit nedeniyle bu ödül şu an işlenemedi.");
+        return;
+      }
+
+      state.cekilenUsd = Math.min(MAX_CEKIM_USD, Number((state.cekilenUsd + islenenUsd).toFixed(2)));
+      const bonusJeton = eklenenStar * 10;
+      state.acilanOdulJeton += bonusJeton;
+      state.jeton += bonusJeton;
+      kaydiSakla();
+      ekraniGuncelle();
+      logYaz(`Vadesi dolan 2x ödül açıldı! ${eklenenStar} ⭐ ve +${bonusJeton.toLocaleString("tr-TR")} Jeton eklendi.`);
+    }
+
+    async function yildizOdeme(paketKodu, yildiz, baslik, aciklama, verilecekJeton) {
+      if (!tg || !tg.openInvoice) {
+        logYaz("Ödeme için uygulamayı Telegram içinden açmalısın.");
+        return;
+      }
+
+      logYaz("Fatura oluşturuluyor...");
+
+      try {
+        const res = await fetch("/api/create-invoice", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            package: paketKodu,
+            title: baslik,
+            description: aciklama,
+            payload: JSON.stringify({
+              package: paketKodu,
+              item: baslik,
+              stars: yildiz,
+              jeton: verilecekJeton,
+              lockDays: 365,
+              multiplier: 2,
+              minWithdrawUsd: MIN_YATIRIM_USD,
+              maxWithdrawUsd: MAX_CEKIM_USD,
+              userId: tg.initDataUnsafe?.user?.id || null
+            }),
+            amount: yildiz,
+            currency: "XTR"
+          })
+        });
+
+        const data = await res.json();
+        const link = data.invoiceLink || data.url || data.invoice_link || data.result;
+
+        if (!link) {
+          logYaz("Fatura bağlantısı gelmedi: " + JSON.stringify(data));
+          return;
+        }
+
+        tg.openInvoice(link, (status) => {
+          if (status === "paid") {
+            const simdi = Date.now();
+            const ikiKatYildiz = yildiz * 2;
+            const eklenecekUsd = Number((yildiz * YILDIZ_BIRIM_USD).toFixed(2));
+            state.jeton += verilecekJeton;
+            state.puan5x += verilecekJeton * HASAT_CARPANI_5X;
+            state.yildizHarcanan += yildiz;
+            state.yatirilanUsd = Number((state.yatirilanUsd + eklenecekUsd).toFixed(2));
+            state.kilitliOduller.push({
+              paket: paketKodu,
+              yatirilanYildiz: yildiz,
+              odulYildiz: ikiKatYildiz,
+              olusturmaTarihi: simdi,
+              acilisTarihi: simdi + BIR_YIL_MS,
+              alindi: false
+            });
+            kaydiSakla();
+            ekraniGuncelle();
+            logYaz(
+              `Ödeme başarılı! +${verilecekJeton} Jeton ve 5x puan eklendi; ${ikiKatYildiz} ⭐ (2x) ödül 365 gün vadeye kilitlendi.`
+            );
+          } else if (status === "cancelled") {
+            logYaz("Ödeme iptal edildi.");
+          } else {
+            logYaz("Ödeme durumu: " + status);
+          }
+        });
+      } catch (err) {
+        logYaz("İstek hatası: " + err.message);
+      }
+    }
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe?.user;
+      document.getElementById("user-info").textContent = u
+        ? `Hoş geldin, ${u.first_name || "Çiftçi"}`
+        : "Telegram WebApp bağlı";
+    } else {
+      document.getElementById("user-info").textContent = "Tarayıcı önizleme modu";
+    }
+
+    simTablosunuGuncelle();
+    ekraniGuncelle();
+  </script>
+</body>
+</html>
