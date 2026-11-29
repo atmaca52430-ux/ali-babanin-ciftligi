@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Babanın Çiftliği</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      padding: 12px 12px 28px 12px;
+      max-width: 560px;
+      margin-inline: auto;
+      background: #f5f3ec;
+      color: #182019;
+    }
+    .top-bar {
+      background: #1a6b42;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-title { font-size: 18px; font-weight: 800; }
+    .top-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+    .wallet {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      line-height: 1.45;
+    }
+    #player-counter-box {
+      background: #ffffff;
+      border: 1px solid #e2dccb;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #182019;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid #e2dccb;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #556057;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #1a6b42; color: #ffffff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2dccb;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 380px) { .grid-2 { grid-template-columns: 1fr; } }
+    .box {
+      background: #faf8f2;
+      border: 1px solid #e8e2d3;
+      border-radius: 12px;
+      padding: 11px;
+      text-align: center;
+    }
+    .box-icon { font-size: 24px; margin-bottom: 4px; }
+    .box-name { font-size: 13px; font-weight: 800; }
+    .box-info { font-size: 11.5px; color: #5f6960; margin: 4px 0 8px 0; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-green { background: #1a6b42; color: #ffffff; width: 100%; }
+    .btn-gold { background: #c98214; color: #ffffff; width: 100%; }
+    .btn-blue { background: #1d6bb0; color: #ffffff; }
+    .btn-soft { background: #f4f1ea; color: #182019; border: 1px solid #dfd8c7; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 2px;
+      border-bottom: 1px solid #efe9da;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .small { font-size: 11.5px; color: #5f6960; margin-top: 2px; }
+    input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d5cebd;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+    .msg {
+      background: #eaf6ef;
+      border: 1px solid #bfe2cd;
+      color: #173322;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>
+      <div class="top-title">🌾 Ali Babanın Çiftliği</div>
+      <div class="top-sub" id="user-label">Çiftçi</div>
+    </div>
+    <div class="wallet" id="wallet-box">
+      💰 Jeton: 100<br />
+      ⚡ Puan: 0 • 📦 Ambar: 0
+    </div>
+  </div>
+
+  <div id="player-counter-box">
+    <span>👥 Toplam Oyuncu</span>
+    <span id="player-count">-</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="sekmeDegistir('ciftlik', this)">Çiftlik</button>
+    <button class="tab-btn" onclick="sekmeDegistir('pazar', this)">Pazar</button>
+    <button class="tab-btn" onclick="sekmeDegistir('davet', this)">Davet</button>
+    <button class="tab-btn" onclick="sekmeDegistir('cek', this)">Çekim</button>
+  </div>
+
+  <!-- 1. ÇİFTLİK -->
+  <div class="panel active" id="panel-ciftlik">
+    <div class="card">
+      <div class="card-title">Tarlalar</div>
+      <div class="grid-2" id="tarla-listesi"></div>
+      <div class="btn-row">
+        <button class="btn-green" onclick="tumTarlalariIsle()">⚡ Tümünü Ek / Hasat Et</button>
+        <button class="btn-gold" onclick="gunlukBonusAl()">🎁 Günlük Bonus (+50)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hayvanlar</div>
+      <div class="grid-2" id="hayvan-listesi"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Yıldız (⭐) Paketleri</div>
+      <div class="list-row">
+        <div>
+          <b>Başlangıç Paketi</b>
+          <div class="small">+250 Jeton • 365 gün sonra 20 ⭐</div>
+        </div>
+        <button class="btn-blue" onclick="yildizAl('p10', 10, 'Başlangıç Paketi', 250)">10 ⭐</button>
+      </div>
+      <div class="list-row">
+        <div>
+          <b>Büyük Paket</b>
+          <div class="small">+700 Jeton • 365 gün sonra 50 ⭐</div>
+        </div>
+        <button class="btn-blue" onclick="yildizAl('p25', 25, 'Büyük Paket', 700)">25 ⭐</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PAZAR -->
+  <div class="panel" id="panel-pazar">
+    <div class="card">
+      <div class="card-title">Ambar ve Satış</div>
+      <div id="pazar-listesi"></div>
+    </div>
+  </div>
+
+  <!-- 3. DAVET (REFERANSLAR) -->
+  <div class="panel" id="panel-davet">
+    <div class="card">
+      <div class="card-title">Referanslar &amp; Davet</div>
+      <div class="small" id="davet-sayaci" style="margin-bottom:8px;">Toplam referans: 0 kişi</div>
+      <input id="davet-linki" type="text" readonly />
+      <div class="btn-row">
+        <button class="btn-blue" onclick="linkKopyala()">📋 Kopyala</button>
+        <button class="btn-green" onclick="davetGonder()">🚀 Paylaş</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn-soft" onclick="referansEkleTest()">+1 Referans Ekle (Test)</button>
+        <button class="btn-gold" onclick="referansOduluAl()">🎁 Referans Ödülü Al</button>
+      </div>
+      <div id="referans-kademeleri" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. ÇEKİM (TON CÜZDAN + MANUEL / YILDIZ) -->
+  <div class="panel" id="panel-cek">
+    <div class="card">
+      <div class="card-title">Çekim Merkezi (TON Cüzdan &amp; Manuel)</div>
+      <div class="small" id="kasa-durum" style="margin-bottom:10px;">Kilitli ödül: 0 ⭐ • Yatırım: $0.00 • Çekilen: $0.00</div>
+      <label class="small" style="display:block;font-weight:700;margin-bottom:4px;">Çekim Yöntemi</label>
+      <select id="cek-yontem" style="width:100%;padding:9px 11px;border:1px solid #d5cebd;border-radius:10px;font-size:13px;margin-bottom:8px;background:#ffffff;">
+        <option value="TON Cüzdan">💎 TON Cüzdan</option>
+        <option value="Telegram Yıldız / Manuel">⭐ Telegram Yıldız / Manuel</option>
+      </select>
+      <input id="cek-hesap" type="text" placeholder="TON cüzdan adresi (EQ.../UQ...) veya @kullaniciadi" />
+      <input id="cek-tutar" type="text" placeholder="Çekmek istediğin miktar (ör. 5 TON veya 20 ⭐)" />
+      <button class="btn-green" onclick="cekimeBasvur()">💸 Çekim Talebi Gönder</button>
+      <div id="cek-gecmisi" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="msg" id="durum-mesaji">Hazır.</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    const KAYIT_ANAHTARI = "ali_babanin_ciftligi_sade_v2";
+    const BIR_YIL_MS = 365 * 24 * 60 * 60 * 1000;
+
+    const REF_KADEMELER = [
+      { id: "k1", kisi: 1, baslik: "1 Referans", jeton: 100, puan: 300 },
+      { id: "k3", kisi: 3, baslik: "3 Referans", jeton: 300, puan: 900 },
+      { id: "k5", kisi: 5, baslik: "5 Referans", jeton: 600, puan: 1800 }
+    ];
+
+    const varsayilan = {
+      jeton: 100,
+      puan: 0,
+      sonBonusGun: "",
+      davet: 0,
+      alinanRef: [],
+      yatirimUsd: 0,
+      cekilenUsd: 0,
+      tarlalar: [
+        { ad: "1. Tarla", ekili: false },
+        { ad: "2. Tarla", ekili: false },
+        { ad: "3. Tarla", ekili: false },
+        { ad: "4. Tarla", ekili: false }
+      ],
+      hayvanlar: [
+        { id: "tavuk", ad: "Tavuk", ikon: "🐔", sahip: true, fiyat: 0, urun: "yumurta", urunAd: "Yumurta", adet: 2, satis: 30 },
+        { id: "ari", ad: "Arı Kovanı", ikon: "🐝", sahip: false, fiyat: 300, urun: "bal", urunAd: "Bal", adet: 1, satis: 90 },
+        { id: "keci", ad: "Keçi", ikon: "🐐", sahip: false, fiyat: 650, urun: "sut", urunAd: "Süt", adet: 2, satis: 140 },
+        { id: "inek", ad: "İnek", ikon: "🐄", sahip: false, fiyat: 1200, urun: "kaymak", urunAd: "Kaymak", adet: 2, satis: 240 }
+      ],
+      ambar: { yumurta: 0, bal: 0, sut: 0, kaymak: 0 },
+      kilitli: [],
+      talepler: []
+    };
+
+    function yukle() {
+      try {
+        const raw = localStorage.getItem(KAYIT_ANAHTARI);
+        if (!raw) return structuredClone(varsayilan);
+        const data = JSON.parse(raw);
+        return {
+          ...structuredClone(varsayilan),
+          ...data,
+          alinanRef: Array.isArray(data.alinanRef) ? data.alinanRef : [],
+          ambar: { ...structuredClone(varsayilan.ambar), ...(data.ambar || {}) },
+          talepler: Array.isArray(data.talepler) ? data.talepler : []
+        };
+      } catch {
+        return structuredClone(varsayilan);
+      }
+    }
+
+    function kaydet() {
+      try { localStorage.setItem(KAYIT_ANAHTARI, JSON.stringify(state)); } catch {}
+    }
+
+    let state = yukle();
+
+    function mesajYaz(metin) {
+      document.getElementById("durum-mesaji").textContent = metin;
+    }
+
+    function sekmeDegistir(ad, btn) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("panel-" + ad).classList.add("active");
+    }
+
+    function tarlaTikla(i, sessiz = false) {
+      const t = state.tarlalar[i];
+      if (!t.ekili) {
+        if (state.jeton < 20) {
+          if (!sessiz) mesajYaz("Ekim için 20 Jeton gerekli.");
+          return false;
+        }
+        state.jeton -= 20;
+        t.ekili = true;
+        kaydet();
+        guncelle();
+        if (!sessiz) mesajYaz(`${t.ad} ekildi.`);
+        return true;
+      } else {
+        t.ekili = false;
+        state.jeton += 40;
+        state.puan += 200;
+        kaydet();
+        guncelle();
+        if (!sessiz) mesajYaz(`${t.ad} hasat edildi! +40 Jeton, +200 Puan.`);
+        return true;
+      }
+    }
+
+    function tumTarlalariIsle() {
+      let sayi = 0;
+      state.tarlalar.forEach((_, i) => { if (tarlaTikla(i, true)) sayi++; });
+      mesajYaz(sayi > 0 ? `${sayi} tarlada işlem yapıldı.` : "İşlem yapılamadı.");
+    }
+
+    function gunlukBonusAl() {
+      const bugun = new Date().toISOString().slice(0, 10);
+      if (state.sonBonusGun === bugun) {
+        mesajYaz("Bugünkü bonus zaten alındı.");
+        return;
+      }
+      state.sonBonusGun = bugun;
+      state.jeton += 50;
+      state.puan += 250;
+      kaydet();
+      guncelle();
+      mesajYaz("Günlük bonus alındı! +50 Jeton, +250 Puan.");
+    }
+
+    function hayvanTikla(i) {
+      const h = state.hayvanlar[i];
+      if (!h.sahip) {
+        if (state.jeton < h.fiyat) {
+          mesajYaz(`${h.ad} için ${h.fiyat} Jeton gerekli.`);
+          return;
+        }
+        state.jeton -= h.fiyat;
+        h.sahip = true;
+        kaydet();
+        guncelle();
+        mesajYaz(`${h.ad} alındı.`);
+        return;
+      }
+      state.ambar[h.urun] = (state.ambar[h.urun] || 0) + h.adet;
+      state.puan += h.adet * 100;
+      kaydet();
+      guncelle();
+      mesajYaz(`${h.ad}: +${h.adet} ${h.urunAd} ambara eklendi.`);
+    }
+
+    function urunSat(urun, birimFiyat) {
+      const adet = state.ambar[urun] || 0;
+      if (adet <= 0) {
+        mesajYaz("Ambarında satılacak ürün yok.");
+        return;
+      }
+      const kazanc = adet * birimFiyat;
+      state.ambar[urun] = 0;
+      state.jeton += kazanc;
+      state.puan += kazanc * 2;
+      kaydet();
+      guncelle();
+      mesajYaz(`${adet} ürün satıldı: +${kazanc} Jeton.`);
+    }
+
+    function davetLinki() {
+      const uid = tg?.initDataUnsafe?.user?.id || "ciftci";
+      return `https://t.me/AliBabaninCiftligiBot?startapp=ref_${uid}`;
+    }
+
+    function linkKopyala() {
+      const link = davetLinki();
+      navigator.clipboard?.writeText(link).catch(() => {});
+      mesajYaz("Referans linki kopyalandı.");
+    }
+
+    function davetGonder() {
+      const link = davetLinki();
+      const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Ali Babanın Çiftliği'ne gel:")}`;
+      if (tg?.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, "_blank");
+    }
+
+    function referansEkleTest() {
+      state.davet += 1;
+      kaydet();
+      guncelle();
+      mesajYaz(`Referans eklendi. Toplam referans: ${state.davet} kişi.`);
+    }
+
+    function referansOduluAl() {
+      const uygunlar = REF_KADEMELER.filter((k) => state.davet >= k.kisi && !state.alinanRef.includes(k.id));
+      if (uygunlar.length === 0) {
+        mesajYaz("Alınabilecek yeni referans ödülü yok.");
+        return;
+      }
+      let topJeton = 0;
+      let topPuan = 0;
+      uygunlar.forEach((k) => {
+        state.alinanRef.push(k.id);
+        topJeton += k.jeton;
+        topPuan += k.puan;
+      });
+      state.jeton += topJeton;
+      state.puan += topPuan;
+      kaydet();
+      guncelle();
+      mesajYaz(`Referans ödülü alındı! +${topJeton} Jeton, +${topPuan} Puan.`);
+    }
+
+    async function cekimeBasvur() {
+      const yontem = document.getElementById("cek-yontem")?.value || "TON Cüzdan";
+      const hesap = document.getElementById("cek-hesap").value.trim();
+      const tutar = document.getElementById("cek-tutar").value.trim() || "Ödül";
+      if (!hesap) {
+        mesajYaz("Lütfen TON cüzdan adresi veya @kullaniciadi gir.");
+        return;
+      }
+
+      const kayit = {
+        yontem,
+        hesap,
+        tutar,
+        tarih: new Date().toLocaleDateString("tr-TR"),
+        durum: "Talep Alındı"
+      };
+
+      try {
+        const res = await fetch("/api/withdraw", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            method: yontem,
+            address: hesap,
+            amount: tutar,
+            user: tg?.initDataUnsafe?.user || null
+          })
+        });
+        if (res.ok) {
+          kayit.durum = "Gönderildi";
+        }
+      } catch (e) {
+        // /api/withdraw yoksa da yerel kayıt oluşturulsun
+      }
+
+      state.talepler.unshift(kayit);
+      state.talepler = state.talepler.slice(0, 8);
+      document.getElementById("cek-hesap").value = "";
+      document.getElementById("cek-tutar").value = "";
+      kaydet();
+      guncelle();
+      mesajYaz(`${yontem} çekim talebi kaydedildi (${tutar} → ${hesap}).`);
+    }
+
+    async function yildizAl(paket, yildiz, baslik, jeton) {
+      if (!tg?.openInvoice) {
+        mesajYaz("Ödeme için uygulamayı Telegram içinden aç.");
+        return;
+      }
+      try {
+        const res = await fetch("/api/create-invoice", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            package: paket,
+            title: baslik,
+            description: `+${jeton} Jeton ve 365 gün sonra ${yildiz * 2} ⭐`,
+            payload: JSON.stringify({ package: paket, stars: yildiz, jeton }),
+            amount: yildiz,
+            currency: "XTR"
+          })
+        });
+        const data = await res.json();
+        const link = data.invoiceLink || data.url || data.invoice_link || data.result;
+        if (!link) {
+          mesajYaz("Fatura bağlantısı alınamadı.");
+          return;
+        }
+        tg.openInvoice(link, (status) => {
+          if (status === "paid") {
+            const simdi = Date.now();
+            state.jeton += jeton;
+            state.yatirimUsd = Number((state.yatirimUsd + yildiz * 0.02).toFixed(2));
+            state.kilitli.push({
+              yildiz: yildiz * 2,
+              acilis: simdi + BIR_YIL_MS
+            });
+            kaydet();
+            guncelle();
+            mesajYaz(`Ödeme tamamlandı! +${jeton} Jeton eklendi.`);
+          }
+        });
+      } catch (e) {
+        mesajYaz("Ödeme hatası: " + e.message);
+      }
+    }
+
+    async function updatePlayerCounter() {
+      const el = document.getElementById("player-count");
+      if (!el) return;
+
+      try {
+        const namespace = "ali_babanin_ciftligi_v1";
+        const key = "players";
+        const res = await fetch(`https://api.counterapi.dev/v1/${namespace}/${key}/up`);
+        const data = await res.json();
+
+        if (typeof data.count === "number") {
+          el.textContent = data.count.toLocaleString("tr-TR");
+        }
+      } catch (err) {
+        console.error("Sayaç güncellenemedi:", err);
+      }
+    }
+
+    function guncelle() {
+      const ambarToplam = Object.values(state.ambar).reduce((a, b) => a + (Number(b) || 0), 0);
+      document.getElementById("wallet-box").innerHTML =
+        `💰 Jeton: ${state.jeton.toLocaleString("tr-TR")}<br />` +
+        `⚡ Puan: ${state.puan.toLocaleString("tr-TR")} • 📦 Ambar: ${ambarToplam.toLocaleString("tr-TR")}`;
+
+      document.getElementById("tarla-listesi").innerHTML = state.tarlalar.map((t, i) => `
+        <div class="box">
+          <div class="box-icon">${t.ekili ? "🌾" : "🟫"}</div>
+          <div class="box-name">${t.ad}</div>
+          <div class="box-info">${t.ekili ? "Hasada hazır (+40 Jeton)" : "Boş (20 Jeton)"}</div>
+          <button class="${t.ekili ? "btn-gold" : "btn-green"}" onclick="tarlaTikla(${i})">
+            ${t.ekili ? "Hasat Et" : "Tohum Ek"}
+          </button>
+        </div>
+      `).join("");
+
+      document.getElementById("hayvan-listesi").innerHTML = state.hayvanlar.map((h, i) => `
+        <div class="box">
+          <div class="box-icon">${h.ikon}</div>
+          <div class="box-name">${h.ad}</div>
+          <div class="box-info">${h.sahip ? `+${h.adet} ${h.urunAd}` : `Fiyat: ${h.fiyat} Jeton`}</div>
+          <button class="btn-green" onclick="hayvanTikla(${i})">
+            ${h.sahip ? "Üret" : "Satın Al"}
+          </button>
+        </div>
+      `).join("");
+
+      document.getElementById("pazar-listesi").innerHTML = state.hayvanlar.map((h) => {
+        const adet = state.ambar[h.urun] || 0;
+        return `
+          <div class="list-row">
+            <div>
+              <b>${h.urunAd} (${adet})</b>
+              <div class="small">Birim satış: +${h.satis} Jeton</div>
+            </div>
+            <button class="btn-green" style="width:auto;" onclick="urunSat('${h.urun}', ${h.satis})">Sat</button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("davet-sayaci").textContent = `Toplam referans: ${state.davet} kişi`;
+      document.getElementById("davet-linki").value = davetLinki();
+
+      document.getElementById("referans-kademeleri").innerHTML = REF_KADEMELER.map((k) => {
+        const alindi = state.alinanRef.includes(k.id);
+        const durum = alindi ? "Alındı" : (state.davet >= k.kisi ? "Hazır" : `${Math.min(state.davet, k.kisi)}/${k.kisi}`);
+        return `
+          <div class="list-row">
+            <div>
+              <b>${k.baslik}</b>
+              <div class="small">+${k.jeton} Jeton • +${k.puan} Puan</div>
+            </div>
+            <span class="small"><b>${durum}</b></span>
+          </div>
+        `;
+      }).join("");
+
+      const kilitliStar = state.kilitli.reduce((a, b) => a + (Number(b.yildiz) || 0), 0);
+      document.getElementById("kasa-durum").textContent =
+        `Kilitli ödül: ${kilitliStar} ⭐ • Yatırım: $${state.yatirimUsd.toFixed(2)} • Çekilen: $${state.cekilenUsd.toFixed(2)}`;
+
+      document.getElementById("cek-gecmisi").innerHTML = state.talepler.length === 0
+        ? `<div class="small">Henüz çekim talebi yok.</div>`
+        : state.talepler.map((x) => `
+          <div class="list-row">
+            <div>
+              <b>${x.tutar}</b> (${x.yontem || "TON / Manuel"}) → ${x.hesap}
+              <div class="small">${x.tarih}</div>
+            </div>
+            <span class="small"><b>${x.durum}</b></span>
+          </div>
+        `).join("");
+    }
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const isim = tg.initDataUnsafe?.user?.first_name;
+      if (isim) document.getElementById("user-label").textContent = `Hoş geldin, ${isim}`;
+    }
+
+    guncelle();
+    updatePlayerCounter();
+  </script>
+</body>
+</html>
