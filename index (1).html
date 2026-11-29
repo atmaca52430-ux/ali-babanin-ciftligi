@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Babanın Çiftliği</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f4f1ea;
+      color: #222;
+    }
+    .header {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .title { font-size: 18px; font-weight: bold; }
+    .sub { font-size: 12px; color: #666; margin-top: 2px; }
+    .stats {
+      background: #eef6ff;
+      color: #155e9c;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .card-title { font-weight: bold; font-size: 15px; margin-bottom: 10px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .plot {
+      border: 1px solid #e2ddd2;
+      background: #faf8f3;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .plot-name { font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+    .plot-status { font-size: 12px; color: #555; margin-bottom: 8px; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-green { background: #2e8b57; color: #fff; width: 100%; }
+    .btn-blue { background: #2481cc; color: #fff; }
+    .shop-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      gap: 10px;
+    }
+    .shop-row:last-child { border-bottom: none; }
+    .log {
+      font-size: 12px;
+      color: #444;
+      background: #f8f8f8;
+      padding: 10px;
+      border-radius: 8px;
+      min-height: 40px;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title">Ali Babanın Çiftliği</div>
+      <div class="sub" id="user-info">Bağlanıyor...</div>
+    </div>
+    <div class="stats" id="balance-box">Jeton: 100 | Yıldız: 0</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tarlalar</div>
+    <div class="grid" id="plots-grid"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Telegram Yıldız (XTR) Market</div>
+    <div class="shop-row">
+      <div>
+        <div style="font-weight:bold;">Çiftlik Destek Paketi</div>
+        <div class="sub">+250 Jeton anında eklenir</div>
+      </div>
+      <button class="btn-blue" onclick="yildizOdeme(10, 'Çiftlik Destek Paketi', '+250 Çiftlik Jetonu', 250)">
+        10 ⭐
+      </button>
+    </div>
+    <div class="shop-row">
+      <div>
+        <div style="font-weight:bold;">Büyük Hasat Paketi</div>
+        <div class="sub">+700 Jeton anında eklenir</div>
+      </div>
+      <button class="btn-blue" onclick="yildizOdeme(25, 'Büyük Hasat Paketi', '+700 Çiftlik Jetonu', 700)">
+        25 ⭐
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Durum</div>
+    <div class="log" id="status-log">Hazır.</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    let state = {
+      jeton: 100,
+      yildizHarcanan: 0,
+      tarlalar: [
+        { ad: "1. Tarla", durum: "Boş" },
+        { ad: "2. Tarla", durum: "Boş" },
+        { ad: "3. Tarla", durum: "Boş" },
+        { ad: "4. Tarla", durum: "Boş" }
+      ]
+    };
+
+    function logYaz(mesaj) {
+      document.getElementById("status-log").textContent = mesaj;
+    }
+
+    function ekraniGuncelle() {
+      document.getElementById("balance-box").textContent =
+        `Jeton: ${state.jeton} | Yıldız: ${state.yildizHarcanan}`;
+
+      const grid = document.getElementById("plots-grid");
+      grid.innerHTML = "";
+
+      state.tarlalar.forEach((tarla, idx) => {
+        const div = document.createElement("div");
+        div.className = "plot";
+        const butonMetni = tarla.durum === "Boş" ? "Tohum Ek (20 Jeton)" : "Hasat Et (+40 Jeton)";
+        div.innerHTML = `
+          <div class="plot-name">${tarla.ad}</div>
+          <div class="plot-status">Durum: ${tarla.durum}</div>
+          <button class="btn-green" onclick="tarlaIslem(${idx})">${butonMetni}</button>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function tarlaIslem(idx) {
+      const tarla = state.tarlalar[idx];
+      if (tarla.durum === "Boş") {
+        if (state.jeton < 20) {
+          logYaz("Yeterli jeton yok. Yıldız marketten jeton alabilirsin.");
+          return;
+        }
+        state.jeton -= 20;
+        tarla.durum = "Ekili";
+        logYaz(`${tarla.ad} ekildi.`);
+      } else {
+        tarla.durum = "Boş";
+        state.jeton += 40;
+        logYaz(`${tarla.ad} hasat edildi (+40 Jeton).`);
+      }
+      ekraniGuncelle();
+    }
+
+    async function yildizOdeme(yildiz, baslik, aciklama, verilecekJeton) {
+      if (!tg || !tg.openInvoice) {
+        logYaz("Ödeme için uygulamayı Telegram içinden açmalısın.");
+        return;
+      }
+
+      logYaz("Fatura oluşturuluyor...");
+
+      try {
+        const res = await fetch("/api/create-invoice", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: baslik,
+            description: aciklama,
+            payload: JSON.stringify({
+              item: baslik,
+              stars: yildiz,
+              jeton: verilecekJeton,
+              userId: tg.initDataUnsafe?.user?.id || null
+            }),
+            amount: yildiz,
+            currency: "XTR"
+          })
+        });
+
+        const data = await res.json();
+        const link = data.invoiceLink || data.url || data.invoice_link || data.result;
+
+        if (!link) {
+          logYaz("Fatura bağlantısı gelmedi: " + JSON.stringify(data));
+          return;
+        }
+
+        tg.openInvoice(link, (status) => {
+          if (status === "paid") {
+            state.jeton += verilecekJeton;
+            state.yildizHarcanan += yildiz;
+            ekraniGuncelle();
+            logYaz(`Ödeme başarılı! +${verilecekJeton} Jeton eklendi.`);
+          } else if (status === "cancelled") {
+            logYaz("Ödeme iptal edildi.");
+          } else {
+            logYaz("Ödeme durumu: " + status);
+          }
+        });
+      } catch (err) {
+        logYaz("İstek hatası: " + err.message);
+      }
+    }
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe?.user;
+      document.getElementById("user-info").textContent = u
+        ? `Hoş geldin, ${u.first_name || "Çiftçi"}`
+        : "Telegram WebApp bağlı";
+    } else {
+      document.getElementById("user-info").textContent = "Tarayıcı önizleme modu";
+    }
+
+    ekraniGuncelle();
+  </script>
+</body>
+</html>
